@@ -9,17 +9,16 @@ type Props = {
   product?: { slug: string; name: string };
 };
 
-/** What lies on the table around the hoop. Positions are percentages of the scene. */
+/** Real tools laid out around the hoop. Positions are percentages of the scene. */
 const TABLE = [
-  { file: "flower-sprig", width: 220, height: 240, place: "end-[-1%] top-[3%] w-[25%]", tilt: -16, seconds: 9 },
-  { file: "scissors", width: 160, height: 220, place: "start-[1%] bottom-[2%] w-[19%]", tilt: 24, seconds: 8 },
-  { file: "spool-rose", width: 120, height: 150, place: "end-[0%] bottom-[21%] w-[13%]", tilt: 9, seconds: 7 },
-  { file: "spool-honey", width: 120, height: 150, place: "end-[7%] bottom-[2%] w-[18%]", tilt: -10, seconds: 8.5 },
-  { file: "flower-sun", width: 190, height: 170, place: "end-[21%] bottom-[-3%] w-[21%]", tilt: 0, seconds: 10 },
-  { file: "flower-lavender", width: 130, height: 220, place: "start-[1%] top-[27%] w-[12%]", tilt: 14, seconds: 7.5 },
+  { file: "scissors", width: 320, height: 504, place: "start-[0%] bottom-[0%] w-[21%]", tilt: 24, seconds: 8 },
+  { file: "spool-blue", width: 280, height: 364, place: "end-[1%] bottom-[25%] w-[15%]", tilt: -7, seconds: 7 },
+  { file: "spool-honey", width: 360, height: 440, place: "end-[8%] bottom-[-1%] w-[23%]", tilt: 5, seconds: 8.5 },
+  { file: "thimble", width: 200, height: 240, place: "end-[4%] top-[12%] w-[10.5%]", tilt: -14, seconds: 9.5 },
 ];
 
 const THREAD = "M293 361A186 186 0 1 1 319.6 57.5";
+const ANKH = "M30 44C8 26 14 4 30 4s22 22 0 40V92M6 50H54";
 const TAIL = "C346 80 372 100 394 62";
 
 /** The signature piece in its hoop, with the workshop laid out around it. */
@@ -72,13 +71,18 @@ export function HeroScene({ image, alt, product }: Props) {
 
   return (
     <div className="relative mx-auto w-full max-w-[40rem] py-[4%]">
-      <div aria-hidden="true">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10">
         {TABLE.map(({ file, width, height, place, tilt, seconds }) => (
           <Float key={file} className={`absolute ${place}`} tilt={tilt} seconds={seconds}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset(`/images/craft/${file}.svg`)} alt="" width={width} height={height} className="h-auto w-full drop-shadow-[0_8px_8px_rgb(125_86_56/0.28)]" />
+            <img src={asset(`/images/craft/${file}.webp`)} alt="" width={width} height={height} className="h-auto w-full drop-shadow-[0_12px_10px_rgb(90_58_32/0.32)]" />
           </Float>
         ))}
+        {/* The ankh from the logo, sewn in gold on the cloth beside the needle. */}
+        <svg viewBox="0 0 60 96" fill="none" strokeLinecap="round" className="absolute start-[4%] top-[33%] w-[7%] rotate-6">
+          <path d={ANKH} stroke="#b87a1e" strokeWidth="4" strokeDasharray="7 5.5" />
+          <path d={ANKH} stroke="#f7d78f" strokeWidth="1.1" strokeDasharray="5 7.5" strokeDashoffset="-1" transform="translate(0 -.9)" />
+        </svg>
       </div>
       {product ? (
         <Link href={`/product/${product.slug}`} prefetch={false} className={box} aria-label={`${product.name}، افتح صفحة القطعة`}>{hoop}</Link>

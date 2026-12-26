@@ -2,8 +2,8 @@ import { expect, test, type Page } from "@playwright/test";
 import catalog from "../src/data/catalog.json";
 import ideas from "../src/data/ideas.json";
 
-const PAGES = ["", "gallery/", "custom/", "reviews/", "about/", "product/letter-h-hoop/", "product/wedding-handkerchief/"]
-const SHOWN = catalog.products.filter((p) => p.visible);;
+const PAGES = ["", "gallery/", "custom/", "reviews/", "about/", "product/letter-h-hoop/", "product/wedding-handkerchief/"];
+const SHOWN = catalog.products.filter((p) => p.visible);
 
 /** Records the WhatsApp message instead of leaving the site. */
 async function captureWhatsApp(page: Page) {
@@ -239,4 +239,19 @@ test("TikTok order copies the message first", async ({ page, context }) => {
 test("the reviews page shows messages only, never product photos", async ({ page }) => {
   await page.goto("reviews/");
   await expect(page.locator("main img")).toHaveCount(0);
+});
+
+test("the hero shows real craft tools as light WebP cutouts, and no flat drawn flowers", async ({ page }) => {
+  await page.goto("");
+  const tools = page.locator("main img[src*='/images/craft/']");
+  await expect(tools).toHaveCount(4);
+  let bytes = 0;
+  for (const src of await tools.evaluateAll((images) => images.map((image) => (image as HTMLImageElement).src))) {
+    expect(src).toMatch(/\/(scissors|spool-honey|spool-blue|thimble)\.webp$/);
+    bytes += (await (await page.request.get(src)).body()).length;
+  }
+  expect(bytes).toBeLessThan(130_000);
+  // Decoration must not get in the way of the piece behind it.
+  await page.locator("main a[href*='/product/lotus-hoop']").first().click({ position: { x: 8, y: 120 } });
+  await expect(page).toHaveURL(/product\/lotus-hoop/);
 });

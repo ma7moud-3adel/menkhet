@@ -9,7 +9,6 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
     "images": "node scripts/build-images.mjs",
-    "craft": "node scripts/build-craft.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {
