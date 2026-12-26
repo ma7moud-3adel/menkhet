@@ -1,10 +1,12 @@
-// Cuts the real product photos out of assets-source/menkhet_website_photos.pdf and
+// Prepares the real product photos in assets-source (most sit in one PDF) and
 // writes web-ready files to public/images. Run with: npm run images
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const PDF = "assets-source/menkhet_website_photos.pdf";
 const LOGO = "assets-source/logo.png";
+const POLAROID = "assets-source/polaroid-real.jpg";
+const POLAROID_IDEA = "assets-source/polaroid-idea.jpg";
 const PRODUCTS = "public/images/products";
 const BRAND = "public/images/brand";
 
@@ -72,17 +74,39 @@ await sharp(emblem).resize(160).webp({ quality: 82 }).toFile(`${BRAND}/logo-smal
 
 // Photos added from the dashboard live in the same file, so only this script's own entries change.
 const sizes = JSON.parse(await readFile("src/data/image-sizes.json", "utf8"));
+async function saveProduct(name, { data, info: { width, height } }) {
+  const widths = [480, 720].filter((w) => w < width - 60).concat(width);
+  // 720 is what phones load first, on dense screens that hide compression, so it is squeezed harder.
+  for (const w of widths) await sharp(data).resize(w).webp({ quality: w === 720 ? 68 : 78, effort: 6 }).toFile(`${PRODUCTS}/${name}-${w}.webp`);
+  sizes[name] = { width, height, widths };
+}
+
 for (const [name, page, [l, t, r, b]] of SHOTS) {
   const cropped = await sharp(pages[page - 1])
     .extract({ left: l + INSET, top: t + INSET, width: r - l - INSET * 2, height: b - t - INSET * 2 })
     .sharpen({ sigma: 0.6 })
     .toBuffer({ resolveWithObject: true });
-  const { width, height } = cropped.info;
-  const widths = [480, 720].filter((w) => w < width - 60).concat(width);
-  // 720 is what phones load first, on dense screens that hide compression, so it is squeezed harder.
-  for (const w of widths) await sharp(cropped.data).resize(w).webp({ quality: w === 720 ? 68 : 78, effort: 6 }).toFile(`${PRODUCTS}/${name}-${w}.webp`);
-  sizes[name] = { width, height, widths };
+  await saveProduct(name, cropped);
 }
+
+/**
+ * The customer's own picture sits inside the polaroid. It is softened until nobody can be recognised.
+ * The frame, the pockets and the embroidery stay exactly as photographed.
+ */
+async function polaroid(input) {
+  const window = { left: 240, top: 416, width: 262, height: 336 };
+  const corners = "17,21 9,30 7,326 252,325 246,14 238,9 26,9";
+  const mask = Buffer.from(`<svg width="${window.width}" height="${window.height}"><polygon points="${corners}"/></svg>`);
+  const soft = await sharp(input).extract(window).blur(12).ensureAlpha().png().toBuffer();
+  const patch = await sharp(soft).composite([{ input: await sharp(mask).blur(1).png().toBuffer(), blend: "dest-in" }]).png().toBuffer();
+  const whole = await sharp(input).composite([{ input: patch, left: window.left, top: window.top }]).png().toBuffer();
+  // The camera's grain on the linen doubles the file, so it is smoothed by less than a pixel.
+  return sharp(whole).extract({ left: 0, top: 95, width: 720, height: 1050 }).blur(0.6).toBuffer({ resolveWithObject: true });
+}
+await saveProduct("polaroid-hoop-1", await polaroid(await readFile(POLAROID)));
+
+// The brand's own idea picture for /custom: the hoop, cut square.
+await sharp(POLAROID_IDEA).extract({ left: 0, top: 148, width: 864, height: 864 }).resize(720).webp({ quality: 76, effort: 6 }).toFile("public/images/custom/polaroid-wreath.webp");
 
 // Hero: the linen inside the lotus hoop, framed on the site by the stitched ring.
 const lotus = await disc(pages[16], 335, 888, 262, 760);

@@ -4,7 +4,7 @@ import { newId } from "@/lib/admin/content";
 import { squarePhotos } from "@/lib/admin/photos";
 import type { Site } from "@/lib/types";
 import { TextArea, TextField } from "../fields";
-import { Choice, PhotoInput, Switch, Thumb, card } from "./parts";
+import { Choice, PhotoInput, Switch, Thumb, card, heaviest } from "./parts";
 import { useStore } from "./store";
 
 const PAGES: Record<string, string> = { "/": "الرئيسية", "/gallery": "المعرض", "/custom": "الأفكار والطلب", "/reviews": "رسائل العملاء", "/about": "عن منخت" };
@@ -17,20 +17,24 @@ export function Settings() {
 
   async function setLogo(file: File) {
     const name = `/images/brand/${newId("logo")}`;
-    await addFiles(await squarePhotos(file, { [`${name}.webp`]: 512, [`${name}-small.webp`]: 160 }));
+    const files = await squarePhotos(file, { [`${name}.webp`]: 512, [`${name}-small.webp`]: 160 });
+    await addFiles(files);
     change((s) => {
       s.logo = `${name}.webp`;
       s.logoSmall = `${name}-small.webp`;
     });
+    return heaviest(files);
   }
 
   return (
     <div className="space-y-5">
       <section className={`${card} space-y-4`} aria-labelledby="orders">
         <h2 id="orders" className="text-2xl">الطلبات والتواصل</h2>
+        <div data-tour="settings" className="space-y-4">
         <TextField id="whatsapp" label="رقم واتساب" type="tel" dir="ltr" value={site.contact.whatsapp} maxLength={20} hint="الطلبات بتروح على الرقم ده. اكتبه عادي، زي 01012345678." onChange={(value) => change((s) => void (s.contact.whatsapp = value))} />
         <TextField id="tiktok-handle" label="اسم الحساب على تيك توك" dir="ltr" value={site.contact.tiktokHandle} maxLength={40} onChange={(value) => change((s) => void (s.contact.tiktokHandle = value))} />
         <TextField id="tiktok-url" label="لينك تيك توك" type="url" dir="ltr" value={site.contact.tiktokUrl} maxLength={200} onChange={(value) => change((s) => void (s.contact.tiktokUrl = value.trim()))} />
+        </div>
         <TextField id="instagram-url" label="لينك إنستجرام (اختياري)" type="url" dir="ltr" value={site.contact.instagramUrl} maxLength={200} onChange={(value) => change((s) => void (s.contact.instagramUrl = value.trim()))} />
         <TextField id="facebook-url" label="لينك فيسبوك (اختياري)" type="url" dir="ltr" value={site.contact.facebookUrl} maxLength={200} onChange={(value) => change((s) => void (s.contact.facebookUrl = value.trim()))} />
         <TextField id="webhook" label="لينك استلام الطلبات، Webhook (اختياري)" type="url" dir="ltr" value={site.webhookUrl} maxLength={300} hint="بيستلم نسخة من كل طلب. اللينك بيبقى ظاهر في كود الموقع، فما تحطش فيه باسورد." onChange={(value) => change((s) => void (s.webhookUrl = value.trim()))} />
@@ -39,9 +43,9 @@ export function Settings() {
 
       <section className={`${card} space-y-4`} aria-labelledby="home">
         <h2 id="home" className="text-2xl">الصفحة الرئيسية</h2>
+        <Choice label="القطعة المميزة" value={pieces.some((p) => p.slug === site.home.highlight) ? site.home.highlight : ""} options={[{ value: "", label: "من غير قطعة مميزة" }, ...pieces.map((p) => ({ value: p.slug, label: p.name }))]} onChange={(value) => change((s) => void (s.home.highlight = value))} />
         <TextArea id="hero-title" label="العنوان الكبير" rows={2} maxLength={80} value={site.home.heroTitle} onChange={(value) => change((s) => void (s.home.heroTitle = value))} />
         <TextArea id="hero-text" label="الجملة اللي تحته" rows={2} maxLength={200} value={site.home.heroText} onChange={(value) => change((s) => void (s.home.heroText = value))} />
-        <Choice label="القطعة المميزة" value={pieces.some((p) => p.slug === site.home.highlight) ? site.home.highlight : ""} options={[{ value: "", label: "من غير قطعة مميزة" }, ...pieces.map((p) => ({ value: p.slug, label: p.name }))]} onChange={(value) => change((s) => void (s.home.highlight = value))} />
       </section>
 
       <section className={`${card} space-y-4`} aria-labelledby="frame">

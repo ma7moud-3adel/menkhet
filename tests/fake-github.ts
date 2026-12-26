@@ -25,8 +25,14 @@ export class FakeGitHub {
   beforeRefUpdate?: () => void;
   private trees = new Map<string, { base: string; tree: TreeEntry[] }>();
 
-  static async install(page: Page) {
+  static async install(page: Page, { isFirstVisit = false } = {}) {
     const github = new FakeGitHub();
+    if (!isFirstVisit) await page.addInitScript(() => localStorage.setItem("menkhet-admin-tour", "done"));
+    github.pushFromElsewhere("catalog", (catalog: { products: { slug: string; visible: boolean; images: unknown[] }[] }) => {
+      // One piece always waits for its photo, whatever the real catalog holds.
+      const piece = catalog.products.find((p) => p.slug === "polaroid-hoop");
+      if (piece) Object.assign(piece, { visible: false, images: [] });
+    });
     await page.context().route(`${API}/**`, (route) => github.answer(route));
     return github;
   }
@@ -36,8 +42,8 @@ export class FakeGitHub {
   }
 
   /** A change made from another device. */
-  pushFromElsewhere(name: string, change: (data: never) => void) {
-    const data = this.json<never>(name);
+  pushFromElsewhere<T>(name: string, change: (data: T) => void) {
+    const data = this.json<T>(name);
     change(data);
     this.files[`src/data/${name}.json`] = `${JSON.stringify(data, null, 2)}\n`;
     this.head = String(Number(this.head[0]) + 1).repeat(40);

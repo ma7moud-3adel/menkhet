@@ -1,15 +1,16 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useId, useState, type DragEvent, type ReactNode } from "react";
 import { REPO } from "@/lib/admin/github";
+import { isSame } from "@/lib/admin/content";
 import { PHOTO_TYPES } from "@/lib/admin/photos";
 import { photoPath, photoSize } from "@/lib/images";
 import { asset } from "@/lib/urls";
-import { ArrowIcon, PlusIcon, TrashIcon } from "../icons";
+import { ArrowIcon, CameraIcon, CheckIcon, PlusIcon, TrashIcon } from "../icons";
 import { useStore } from "./store";
 
-const square = "grid size-11 shrink-0 place-items-center rounded-xl text-bark hover:bg-flax disabled:opacity-30 disabled:hover:bg-transparent";
-export const card = "rounded-2xl border border-flax bg-paper p-4 sm:p-5";
+const square = "grid size-11 shrink-0 place-items-center rounded-xl text-bark transition-colors hover:bg-flax disabled:opacity-30 disabled:hover:bg-transparent";
+export const card = "rounded-[20px] border border-flax bg-paper p-4 shadow-[0_10px_28px_-22px_rgb(125_86_56/0.55)] sm:p-6";
 export const nameOr = (name: string) => name.trim() || "من غير اسم";
 
 export function Alert({ children }: { children: ReactNode }) {
@@ -28,6 +29,27 @@ export function Switch({ label, hideLabel, checked, onChange }: { label: string;
       </span>
       {!hideLabel && label}
     </button>
+  );
+}
+
+const STATES = {
+  live: { text: "منشور", look: "bg-leaf/10 text-leaf" },
+  draft: { text: "مسودة", look: "bg-honey-light/35 text-[#6b4708]" },
+  hidden: { text: "مخفي", look: "bg-flax text-cocoa" },
+};
+/** Where an item stands: hidden from visitors, changed but not published, or on the site as shown. */
+export function Status({ item, published, isHidden = false }: { item: unknown; published: unknown; isHidden?: boolean }) {
+  const isDraft = !published || !isSame(item, published);
+  const states: (keyof typeof STATES)[] = [...(isHidden ? ["hidden" as const] : []), ...(isDraft ? ["draft" as const] : [])];
+  if (states.length === 0) states.push("live");
+  return (
+    <span className="inline-flex flex-wrap gap-1.5">
+      {states.map((state) => (
+        <span key={state} className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[0.8rem] font-semibold ${STATES[state].look}`}>
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />{STATES[state].text}
+        </span>
+      ))}
+    </span>
   );
 }
 
@@ -89,29 +111,58 @@ export function useSmallPhoto() {
   };
 }
 
-type PhotoInputProps = { label: string; multiple?: boolean; quiet?: boolean; onPhoto: (file: File) => Promise<void> };
+const inUnits = (bytes: number) => (bytes < 1e6 ? `${Math.max(1, Math.round(bytes / 1e3))} كيلو` : `${(bytes / 1e6).toFixed(1)} ميجا`);
+/** How heavy the largest version of a new photo is, the one a visitor may download. */
+export const heaviest = (files: Record<string, Blob>) => Math.max(...Object.values(files).map((blob) => blob.size));
+
+type PhotoInputProps = {
+  label: string;
+  multiple?: boolean;
+  /** A plain link in place of the drop area. */
+  quiet?: boolean;
+  /** Stores the photo and tells how many bytes are left of it. */
+  onPhoto: (file: File) => Promise<number>;
+};
 /** Picks photos and hands them over one by one, so a phone never holds many large photos in memory. */
 export function PhotoInput({ label, multiple, quiet, onPhoto }: PhotoInputProps) {
   const id = useId();
-  const [waiting, setWaiting] = useState(0);
+  const [now, setNow] = useState<{ url: string; name: string; index: number; count: number } | null>(null);
+  const [saved, setSaved] = useState<{ count: number; before: number; after: number } | null>(null);
   const [refused, setRefused] = useState<string[]>([]);
+  const [isOver, setIsOver] = useState(false);
   const { trackUpload } = useStore();
 
   async function take(files: File[]) {
+    if (files.length === 0) return;
     setRefused([]);
-    setWaiting(files.length);
+    setSaved(null);
     trackUpload(1);
-    for (const file of files) {
+    const total = { count: 0, before: 0, after: 0 };
+    for (const [i, file] of files.entries()) {
+      const url = URL.createObjectURL(file);
+      setNow({ url, name: file.name, index: i + 1, count: files.length });
       try {
-        await onPhoto(file);
+        total.after += await onPhoto(file);
+        total.before += file.size;
+        total.count++;
       } catch {
         setRefused((names) => [...names, file.name]);
       }
-      setWaiting((count) => count - 1);
+      URL.revokeObjectURL(url);
     }
+    setNow(null);
+    if (total.count > 0) setSaved(total);
     trackUpload(-1);
   }
 
+  function drop(event: DragEvent) {
+    event.preventDefault();
+    setIsOver(false);
+    const files = [...event.dataTransfer.files];
+    if (!now) void take(multiple ? files : files.slice(0, 1));
+  }
+
+  const focus = "cursor-pointer peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-bark";
   return (
     <div className="space-y-2">
       <input
@@ -119,7 +170,7 @@ export function PhotoInput({ label, multiple, quiet, onPhoto }: PhotoInputProps)
         type="file"
         accept={PHOTO_TYPES}
         multiple={multiple}
-        disabled={waiting > 0}
+        disabled={now !== null}
         className="peer sr-only"
         onChange={(event) => {
           const files = [...(event.target.files ?? [])];
@@ -127,10 +178,35 @@ export function PhotoInput({ label, multiple, quiet, onPhoto }: PhotoInputProps)
           void take(files);
         }}
       />
-      <label htmlFor={id} className={`${quiet ? "link inline-flex min-h-11 items-center" : "btn btn-paper"} cursor-pointer peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-bark`}>
-        {label}
-      </label>
-      <p role="status" className="text-sm text-cocoa empty:hidden">{waiting > 0 && `بنصغّر الصور، فاضل ${waiting}…`}</p>
+      {quiet ? (
+        <label htmlFor={id} className={`link inline-flex min-h-11 items-center ${focus}`}>{label}</label>
+      ) : (
+        <label
+          htmlFor={id}
+          onDragOver={(event) => { event.preventDefault(); setIsOver(true); }}
+          onDragLeave={() => setIsOver(false)}
+          onDrop={drop}
+          className={`flex min-h-24 items-center justify-center gap-3 rounded-2xl border-2 border-dashed px-5 py-4 font-semibold text-bark transition-colors hover:border-honey hover:bg-honey-light/15 ${isOver ? "border-honey bg-honey-light/25" : "border-caramel/45 bg-canvas"} ${focus}`}
+        >
+          <CameraIcon className="size-7 shrink-0 text-caramel" />{label}
+        </label>
+      )}
+      {now && (
+        <div className="flex items-center gap-3 rounded-2xl bg-linen p-3">
+          <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-flax">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={now.url} alt="" className="size-full object-cover opacity-60" />
+            <span aria-hidden="true" className="spinner absolute inset-0 m-auto size-7 text-espresso" />
+          </span>
+          <p role="status" className="min-w-0 text-sm">بنصغّر الصورة {now.count > 1 && `${now.index} من ${now.count}`}<bdi className="block truncate text-cocoa">{now.name}</bdi></p>
+        </div>
+      )}
+      {saved && (
+        <p role="status" className="flex items-center gap-2 text-sm text-leaf">
+          <CheckIcon className="size-5 shrink-0" />
+          {saved.after < saved.before ? `الصور جاهزة. كانت ${inUnits(saved.before)} وبقت ${inUnits(saved.after)}.` : "الصور جاهزة."}
+        </p>
+      )}
       {refused.length > 0 && <Alert>مقدرناش نفتح {refused.join("، ")}. جرّب صورة JPG أو PNG.</Alert>}
     </div>
   );

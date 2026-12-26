@@ -155,5 +155,13 @@
     "widths": [
       513
     ]
+  },
+  "polaroid-hoop-1": {
+    "width": 720,
+    "height": 1050,
+    "widths": [
+      480,
+      720
+    ]
   }
 }

@@ -3,13 +3,13 @@
 import { newId } from "@/lib/admin/content";
 import type { Category } from "@/lib/types";
 import { TextField } from "../fields";
-import { AddButton, Choice, DeleteButton, MoveButtons, card, moveItem, nameOr } from "./parts";
+import { AddButton, Choice, DeleteButton, MoveButtons, Status, card, moveItem, nameOr } from "./parts";
 import { useStore } from "./store";
 
 const plainCover = (image: string): Category["cover"] => ({ image, focus: "50% 50%", zoom: 1 });
 
 export function Categories() {
-  const { content, edit } = useStore();
+  const { base, content, edit } = useStore();
   const { categories, products } = content.catalog;
 
   return (
@@ -26,7 +26,7 @@ export function Categories() {
           return (
             <li key={category.id} className={`${card} space-y-4`}>
               <div className="flex items-center justify-between">
-                <p className="text-sm text-cocoa">{inside.length ? `فيه ${inside.length} من المنتجات` : "فاضي"}</p>
+                <p className="flex flex-wrap items-center gap-2 text-sm text-cocoa"><Status item={category} published={base.catalog.categories.find((c) => c.id === category.id)} isHidden={!inside.some((p) => p.visible && p.images.length > 0)} />{inside.length ? `فيه ${inside.length} من المنتجات` : "فاضي"}</p>
                 <span className="flex">
                   <MoveButtons name={nameOr(category.name)} index={i} count={categories.length} onMove={(by) => edit(({ catalog }) => moveItem(catalog.categories, i, by))} />
                   {inside.length === 0 && <DeleteButton name={nameOr(category.name)} onDelete={() => edit(({ catalog }) => void catalog.categories.splice(i, 1))} />}

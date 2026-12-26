@@ -2,6 +2,7 @@
 
 @theme {
   --color-paper: #ffffff;
+  --color-canvas: #faf7f2;
   --color-linen: #f7f1e8;
   --color-flax: #efe5d6;
   --color-caramel: #9c6f4b;
@@ -11,6 +12,7 @@
   --color-espresso: #231b15;
   --color-cocoa: #5a4b40;
   --color-alert: #a3301f;
+  --color-leaf: #3f6540;
   --shadow-soft: 0 18px 40px -18px rgb(125 86 56 / 0.35);
   --font-display: var(--font-aref), "Amiri", serif;
   --font-body: var(--font-alexandria), "Segoe UI", Tahoma, sans-serif;
@@ -170,6 +172,17 @@
     background: linear-gradient(180deg, #f3d489, #b57e28);
   }
 }
+
+/* Dashboard: a thread sewn along the bar while something is on its way. */
+.sewing { background: repeating-linear-gradient(-90deg, var(--color-honey) 0 14px, transparent 14px 22px); animation: sewing 0.9s linear infinite; }
+@keyframes sewing { to { background-position-x: -22px; } }
+.spinner { border: 2.5px dashed currentColor; border-radius: 999px; animation: spin 2.4s linear infinite; }
+@keyframes spin { to { rotate: 1turn; } }
+
+/* Dashboard tour: the ring's shadow dims everything around the part being explained. */
+.tour { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; background: transparent; overflow: hidden; }
+.tour::backdrop { background: transparent; }
+.tour-ring { position: absolute; border-radius: 22px; outline: 2.5px dashed var(--color-honey-light); outline-offset: 3px; box-shadow: 0 0 0 200vmax rgb(35 27 21 / 0.62); transition: top 0.35s var(--ease-calm), left 0.35s var(--ease-calm), width 0.35s var(--ease-calm), height 0.35s var(--ease-calm); }
 
 /* Drawers and lightbox are native dialogs, so focus trapping and Escape come for free. */
 dialog { color: inherit; }

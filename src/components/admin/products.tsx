@@ -7,13 +7,13 @@ import { SLUG } from "@/lib/admin/validate";
 import { phoneDigits, priceLabel } from "@/lib/format";
 import type { Price, Product } from "@/lib/types";
 import { TextArea, TextField } from "../fields";
-import { AddButton, Choice, DeleteButton, MoveButtons, PhotoInput, Switch, Thumb, card, moveItem, nameOr, useSmallPhoto } from "./parts";
+import { AddButton, Choice, DeleteButton, MoveButtons, PhotoInput, Status, Switch, Thumb, card, heaviest, moveItem, nameOr, useSmallPhoto } from "./parts";
 import { useStore } from "./store";
 
 type Props = { opened: number | null; onOpen: (index: number | null) => void };
 
 export function Products({ opened, onOpen }: Props) {
-  const { content, edit } = useStore();
+  const { base, content, edit } = useStore();
   const small = useSmallPhoto();
   const { products, categories } = content.catalog;
   if (opened !== null && products[opened]) return <ProductEditor index={opened} product={products[opened]} onClose={() => onOpen(null)} />;
@@ -37,15 +37,18 @@ export function Products({ opened, onOpen }: Props) {
 
   return (
     <div className="space-y-4">
-      <AddButton onClick={add}>منتج جديد</AddButton>
-      <p className="text-cocoa">الترتيب هنا هو نفس ترتيب المعرض.</p>
+      <div data-tour="products" className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <p className="text-cocoa">الترتيب هنا هو نفس ترتيب المعرض.</p>
+        <AddButton onClick={add}>منتج جديد</AddButton>
+      </div>
       <ul className="space-y-3">
         {products.map((product, i) => (
-          <li key={i} className={`${card} flex flex-wrap items-center gap-x-4 gap-y-2`}>
-            <Thumb path={small(product.images[0]?.id)} className="size-16 rounded-xl" />
+          <li key={i} data-tour={i === 0 ? "products" : undefined} className={`${card} flex flex-wrap items-center gap-x-4 gap-y-3`}>
+            <Thumb path={small(product.images[0]?.id)} className={`h-24 w-20 rounded-xl ${product.visible ? "" : "opacity-55 grayscale-[0.4]"}`} />
             <div className="min-w-0 flex-1 basis-40">
-              <p className="font-semibold">{nameOr(product.name)}</p>
-              <p className="text-sm text-cocoa">{categories.find((c) => c.id === product.category)?.name}، {priceLabel(product.price)}</p>
+              <p className="text-lg leading-snug font-semibold">{nameOr(product.name)}</p>
+              <p className="mt-0.5 mb-1.5 text-sm text-cocoa">{categories.find((c) => c.id === product.category)?.name}، {priceLabel(product.price)}</p>
+              <Status item={product} published={base.catalog.products.find((p) => p.slug === product.slug)} isHidden={!product.visible || product.images.length === 0} />
             </div>
             <div className="flex w-full items-center justify-between gap-2 sm:w-auto">
               <Switch hideLabel label={`إظهار ${nameOr(product.name)}`} checked={product.visible} onChange={(visible) => edit(({ catalog }) => void (catalog.products[i]!.visible = visible))} />
@@ -118,6 +121,7 @@ function ProductEditor({ index, product, onClose }: { index: number; product: Pr
       sizes[id] = size;
       piece.images.push({ id, alt: "" });
     });
+    return heaviest(files);
   }
 
   /** The featured piece and the reviews name a piece by its slug, so they follow it. */
@@ -145,21 +149,28 @@ function ProductEditor({ index, product, onClose }: { index: number; product: Pr
           }}
         />
       </div>
-      <h1 className="text-3xl">{product.name.trim() || "منتج جديد"}</h1>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <h1 className="text-4xl">{product.name.trim() || "منتج جديد"}</h1>
+        <Status item={product} published={base.catalog.products.find((p) => p.slug === product.slug)} isHidden={!product.visible || product.images.length === 0} />
+      </div>
 
-      <section className={`${card} space-y-4`} aria-label="الصور">
+      <section className={card} aria-label="الظهور">
         <Switch label="ظاهر في الموقع" checked={product.visible} onChange={(visible) => change((p) => void (p.visible = visible))} />
+      </section>
+
+      <section data-tour="photos" className={`${card} space-y-4`} aria-label="الصور">
+        <PhotoInput label="ضيف صور" multiple onPhoto={addPhoto} />
         {product.images.length > 0 && (
           <ul aria-label="صور المنتج" className="space-y-3">
             {product.images.map((image, i) => (
-              <li key={image.id} className="flex flex-wrap items-center gap-3 rounded-xl bg-linen p-3">
-                <Thumb path={small(image.id)} className="h-28 w-20 rounded-lg" />
+              <li key={image.id} className="flex flex-wrap items-center gap-3 rounded-2xl bg-canvas p-3">
+                <Thumb path={small(image.id)} className="h-32 w-24 rounded-xl" />
                 <div className="min-w-0 flex-1 basis-44">
                   <TextField id={`alt-${image.id}`} label={i === 0 ? "وصف صورة الغلاف" : `وصف صورة ${i + 1}`} value={image.alt} maxLength={200} onChange={(alt) => change((p) => void (p.images[i]!.alt = alt))} />
                 </div>
                 <div className="flex w-full items-center justify-between">
                   {i === 0 ? (
-                    <span className="font-semibold text-bark">الغلاف</span>
+                    <span className="rounded-full bg-honey-light px-3 py-0.5 text-sm font-semibold">الغلاف</span>
                   ) : (
                     <button type="button" className="link min-h-11" aria-label={`خلي صورة ${i + 1} الغلاف`} onClick={() => change((p) => p.images.unshift(...p.images.splice(i, 1)))}>خليها الغلاف</button>
                   )}
@@ -172,7 +183,7 @@ function ProductEditor({ index, product, onClose }: { index: number; product: Pr
             ))}
           </ul>
         )}
-        <PhotoInput label="ضيف صور" multiple onPhoto={addPhoto} />
+        
         <p className="text-sm text-cocoa">الصور بتتصغّر لوحدها قبل الرفع. ارفع صور شغل حقيقي بس، ولو فيها اسم عميل أو وشه خد إذنه الأول.</p>
       </section>
 

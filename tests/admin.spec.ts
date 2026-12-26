@@ -398,11 +398,11 @@ test("settling a clash keeps the other edits, and discarding shows what is publi
   await expect(page.getByText("اسم من هنا")).toHaveCount(0);
 
   await page.getByRole("button", { name: "عدّل اسم من جهاز تاني" }).click();
-  await page.getByLabel("اسم القطعة").fill("مسودة");
-  await expect(page.getByRole("heading", { name: "مسودة" })).toBeVisible();
+  await page.getByLabel("اسم القطعة").fill("اسم لسه ما اتنشرش");
+  await expect(page.getByRole("heading", { name: "اسم لسه ما اتنشرش" })).toBeVisible();
   github.pushFromElsewhere("catalog", (catalog: Catalog) => void (catalog.products[0]!.name = "أحدث اسم"));
   await page.reload();
-  await expect(page.getByText("مسودة", { exact: true })).toBeVisible();
+  await expect(page.getByText("اسم لسه ما اتنشرش")).toBeVisible();
   page.once("dialog", (dialog) => dialog.accept());
   await page.getByRole("button", { name: "امسح التعديلات" }).click();
   await expect(page.getByText("أحدث اسم")).toBeVisible();
@@ -469,4 +469,90 @@ test("a photo the browser lost stops the publishing, and a deleted piece leaves 
   await publishButton(page).click();
   await expect(page.getByRole("alert").filter({ hasText: "ضاعت من المتصفح" })).toBeVisible();
   expect(github.commits).toHaveLength(0);
+});
+
+test("the tour opens on the first visit, goes on after login, and can be replayed", async ({ page }) => {
+  await FakeGitHub.install(page, { isFirstVisit: true });
+  await page.goto(ADMIN);
+  const tour = page.getByRole("dialog");
+  const next = () => tour.getByRole("button", { name: "التالي" }).click();
+  await expect(tour).toContainText("1 من 7");
+  await expect(tour.getByRole("button", { name: "التالي" })).toBeFocused();
+  await next();
+  await expect(tour).toHaveCount(0);
+  await expect(page.getByRole("textbox", { name: "التوكن" })).toBeFocused();
+  await page.getByRole("textbox", { name: "التوكن" }).fill(TOKEN);
+  await page.getByRole("button", { name: "ادخل" }).click();
+
+  const steps: [string, string | RegExp][] = [["المنتجات", "المنتجات"], ["الصور", "طارة حرف H"], ["تقدر تطلب إيه", "تقدر تطلب إيه"], ["رسائل العملاء", "رسائل العملاء"], ["إعدادات الموقع", "إعدادات الموقع"], ["معاينة محلية ولا حفظ ونشر؟", "إعدادات الموقع"]];
+  for (const [i, [title, screen]] of steps.entries()) {
+    await expect(tour).toContainText(`${i + 2} من 7`);
+    await expect(tour.getByRole("heading", { name: title })).toBeVisible();
+    await expect(page.locator("h1").first()).toHaveText(screen);
+    await expect(page.locator("[data-tour-nav] [aria-pressed=true]")).toBeInViewport({ ratio: 1 });
+    // The card is on screen and does not cover what it explains.
+    await page.waitForTimeout(450);
+    const { ring, card, view } = await page.evaluate(() => {
+      const box = (e: Element) => { const { top, bottom, left, right } = e.getBoundingClientRect(); return { top, bottom, left, right }; };
+      const ringed = document.querySelector(".tour-ring")!;
+      return { ring: box(ringed), card: box(ringed.nextElementSibling!), view: { width: innerWidth, height: innerHeight } };
+    });
+    expect(card.top, title).toBeGreaterThanOrEqual(0);
+    expect(card.bottom, title).toBeLessThanOrEqual(view.height);
+    expect(card.left, title).toBeGreaterThanOrEqual(0);
+    expect(card.right, title).toBeLessThanOrEqual(view.width);
+    expect(ring.bottom <= card.top || ring.top >= card.bottom, title).toBe(true);
+    if (i < steps.length - 1) await next();
+  }
+  await tour.getByRole("button", { name: "السابق" }).click();
+  await expect(tour).toContainText("6 من 7");
+  await next();
+  await expect(tour.getByRole("button", { name: "التالي" })).toHaveCount(0);
+  await expect(tour.getByRole("button", { name: "إنهاء الجولة" })).toBeFocused();
+  await tour.getByRole("button", { name: "إنهاء الجولة" }).click();
+  await expect(tour).toHaveCount(0);
+
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "المنتجات" })).toBeVisible();
+  await expect(tour).toHaveCount(0);
+  await page.getByRole("button", { name: "جولة تعريفية" }).click();
+  await expect(tour).toContainText("1 من 7");
+  await next();
+  await tour.getByRole("button", { name: "السابق" }).click();
+  await expect(tour.getByRole("button", { name: "التالي" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(tour).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "جولة تعريفية" })).toBeFocused();
+  await expect(publishButton(page)).toBeDisabled();
+});
+
+test("each piece says whether it is published, a draft or hidden", async ({ page }) => {
+  await login(page);
+  const piece = (name: string) => page.getByRole("listitem").filter({ hasText: name });
+  await expect(piece("طارة حرف A").getByText("منشور", { exact: true })).toBeVisible();
+  await expect(piece("طارة البولارويد").getByText("مخفي", { exact: true })).toBeVisible();
+  await page.getByRole("switch", { name: "إظهار طارة حرف A" }).click();
+  await expect(piece("طارة حرف A").getByText("مخفي", { exact: true })).toBeVisible();
+  await expect(piece("طارة حرف A").getByText("مسودة", { exact: true })).toBeVisible();
+  await publish(page);
+  await expect(piece("طارة حرف A").getByText("مسودة", { exact: true })).toHaveCount(0);
+});
+
+test("photos can be dropped in, and a dropped file that is not one is refused", async ({ page }) => {
+  await login(page);
+  await page.getByRole("button", { name: "عدّل طارة البولارويد" }).click();
+  const drop = async (name: string, type: string, data: Buffer) => {
+    const transfer = await page.evaluateHandle(([title, mime, text]) => {
+      const list = new DataTransfer();
+      list.items.add(new File([Uint8Array.from(atob(text!), (c) => c.charCodeAt(0))], title!, { type: mime }));
+      return list;
+    }, [name, type, data.toString("base64")]);
+    await page.locator("label", { hasText: "ضيف صور" }).dispatchEvent("drop", { dataTransfer: transfer });
+  };
+  await drop("order.pdf", "application/pdf", Buffer.from("not a photo"));
+  await expect(page.getByRole("alert").filter({ hasText: "order.pdf" })).toBeVisible();
+  const photo = await phonePhoto(1000, 1300);
+  await drop("photo.jpg", "image/jpeg", photo.buffer);
+  await expect(page.getByRole("list", { name: "صور المنتج" }).getByRole("listitem")).toHaveCount(1);
+  await expect(page.getByText(/الصور جاهزة/)).toBeVisible();
 });

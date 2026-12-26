@@ -7,6 +7,7 @@ import { messageFor } from "@/lib/admin/messages";
 import { findLostPhotos, findProblems, tidy, type Problem } from "@/lib/admin/validate";
 import type { Content } from "@/lib/types";
 import { asset } from "@/lib/urls";
+import { CheckIcon } from "../icons";
 import { Alert } from "./parts";
 import { useStore } from "./store";
 
@@ -34,6 +35,8 @@ export function PublishBar({ token, files, changes, warning, isSending, isUpload
   const [clashes, setClashes] = useState<(keyof Content)[]>([]);
   const [error, setError] = useState("");
   const [progress, setProgress] = useState("");
+  /** How much of the photos has left, from 0 to 1. */
+  const [sent, setSent] = useState(0);
   const [commit, setCommit] = useState("");
   const [deployment, setDeployment] = useState<Deployment>({ state: "waiting" });
 
@@ -70,8 +73,12 @@ export function PublishBar({ token, files, changes, warning, isSending, isUpload
 
     onSending(true);
     setProgress("بنحفظ…");
+    setSent(0);
     try {
-      const result = await publish({ token, base, content: ready, files, overwrite, onProgress: (done, total) => setProgress(done < total ? `بنرفع الصور، ${done + 1} من ${total}` : "بنحفظ…") });
+      const result = await publish({ token, base, content: ready, files, overwrite, onProgress: (done, total) => {
+        setProgress(done < total ? `بنرفع الصور، ${done + 1} من ${total}` : "بنحفظ التعديلات…");
+        setSent(total ? done / total : 1);
+      } });
       setDeployment({ state: "waiting" });
       setCommit(result.commit);
       onPublished(result.content);
@@ -91,10 +98,12 @@ export function PublishBar({ token, files, changes, warning, isSending, isUpload
   }
 
   const hasChanges = changes.length > 0;
+  const isDeploying = commit && !hasChanges && !isSending && (deployment.state === "waiting" || deployment.state === "running");
   const runs = `https://github.com/${REPO}/actions`;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 max-h-[70dvh] overflow-y-auto border-t border-flax bg-paper shadow-[0_-12px_32px_-20px_rgb(125_86_56/0.5)]">
+      {(isSending || isDeploying) && <div aria-hidden="true" className="h-1 bg-flax"><div className="sewing h-full transition-[width] duration-500" style={{ width: isSending ? `${15 + sent * 70}%` : "100%" }} /></div>}
       <div className="shell max-w-4xl space-y-3 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         {problems.length > 0 && (
           <Alert>
@@ -124,7 +133,7 @@ export function PublishBar({ token, files, changes, warning, isSending, isUpload
           ) : (
             <p role="status" className="flex flex-wrap items-center gap-x-4">
               {deployment.state === "done" ? (
-                <><span className="font-semibold">التعديلات بقت على الموقع</span> <a href={asset("/")} target="_blank" rel="noopener" className="link py-2">افتح الموقع</a></>
+                <><CheckIcon className="text-leaf" /><span className="font-semibold">التعديلات بقت على الموقع</span> <a href={asset("/")} target="_blank" rel="noopener" className="link py-2">افتح الموقع</a></>
               ) : (
                 <>
                   <span><span className="font-semibold">اتحفظ.</span> {deployment.state === "running" ? <span>الموقع بيتحدّث</span> : "الموقع هيتحدّث خلال دقيقتين تلاتة"}</span>
@@ -141,9 +150,9 @@ export function PublishBar({ token, files, changes, warning, isSending, isUpload
           {hasChanges && !isSending && (
             <button type="button" className="link min-h-11 text-sm" onClick={() => { if (window.confirm("تمسح كل التعديلات اللي ما اتنشرتش؟")) { setProblems([]); setClashes([]); setError(""); onDiscard(); } }}>امسح التعديلات</button>
           )}
-          <div className="flex w-full gap-2 sm:w-auto">
-            <a href={asset("/menkhet-admin/preview/")} target="_blank" className="btn btn-paper flex-1 px-5">معاينة</a>
-            <button type="button" className="btn btn-honey flex-1 px-5 whitespace-nowrap" disabled={!hasChanges || isSending || isUploading} onClick={() => void send()}>حفظ ونشر</button>
+          <div data-tour="publish" className="flex w-full gap-2 sm:w-auto">
+            <a href={asset("/menkhet-admin/preview/")} target="_blank" className="btn btn-paper flex-1 px-4 whitespace-nowrap">معاينة محلية</a>
+            <button type="button" className="btn btn-honey flex-1 px-5 whitespace-nowrap" disabled={!hasChanges || isSending || isUploading} onClick={() => void send()}>{isSending && <span aria-hidden="true" className="spinner size-5" />}حفظ ونشر</button>
           </div>
         </div>
       </div>
