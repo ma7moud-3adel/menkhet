@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "derive": "node scripts/build-derived.mjs",
+    "predev": "npm run derive",
     "dev": "next dev",
+    "prebuild": "npm run derive",
     "build": "next build",
     "preview": "node scripts/serve-out.mjs",
     "lint": "eslint . --max-warnings=0",

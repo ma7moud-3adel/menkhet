@@ -9,7 +9,9 @@
   "contact": {
     "whatsapp": "",
     "tiktokHandle": "@menkhet",
-    "tiktokUrl": "https://www.tiktok.com/@menkhet"
+    "tiktokUrl": "https://www.tiktok.com/@menkhet",
+    "instagramUrl": "",
+    "facebookUrl": ""
   },
   "webhookUrl": "",
   "demoPrices": true,

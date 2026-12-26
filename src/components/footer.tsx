@@ -34,6 +34,11 @@ export function Footer() {
               <TikTokIcon />
               <bdi>{site.contact.tiktokHandle}</bdi>
             </a>
+            <div className="flex gap-5">
+              {[{ name: "إنستجرام", url: site.contact.instagramUrl }, { name: "فيسبوك", url: site.contact.facebookUrl }].filter(({ url }) => url).map(({ name, url }) => (
+                <a key={name} href={url} target="_blank" rel="noopener" className="py-2 underline-offset-8 hover:underline">{name}</a>
+              ))}
+            </div>
           </div>
         </div>
       </div>

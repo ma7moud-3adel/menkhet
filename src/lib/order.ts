@@ -1,5 +1,5 @@
-import site from "@/data/site.json";
 import { internationalPhone, money, priceLabel } from "./format";
+import { site } from "./site";
 import type { CartProduct } from "./types";
 import { absolute } from "./urls";
 

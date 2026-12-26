@@ -3,9 +3,8 @@ import type { Review } from "@/lib/types";
 import { Carousel } from "./carousel";
 import { TikTokIcon } from "./icons";
 
-export const hasReviews = reviews.length > 0;
 /** Says honestly what the section holds: real messages, or that we are still asking permission. */
-export const reviewsIntro = hasReviews ? reviewsCopy.intro : reviewsCopy.pendingNote;
+export const reviewsIntro = () => (reviews.length > 0 ? reviewsCopy.intro : reviewsCopy.pendingNote);
 
 function ReviewCard({ review }: { review: Review }) {
   const piece = findProduct(review.product)?.name;

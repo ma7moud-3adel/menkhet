@@ -42,3 +42,32 @@ export type IdeaGroup = { id: string; name: string; text: string; designs: Idea[
 
 /** What the cart needs to know about a piece, small enough to ship to every page. */
 export type CartProduct = { slug: string; name: string; price: Price; image: ProductImage | null };
+
+export type ImageSize = { width: number; height: number; widths: number[] };
+export type ImageSizes = Record<string, ImageSize>;
+
+export type Site = {
+  name: string;
+  nameLatin: string;
+  url: string;
+  title: string;
+  description: string;
+  logo: string;
+  logoSmall: string;
+  contact: { whatsapp: string; tiktokHandle: string; tiktokUrl: string; instagramUrl: string; facebookUrl: string };
+  webhookUrl: string;
+  /** While true, prices are placeholders and stay out of search results. */
+  demoPrices: boolean;
+  navigation: { href: string; label: string }[];
+  footerText: string;
+  home: { heroTitle: string; heroText: string; heroProduct: string; heroImage: string; heroAlt: string; highlight: string };
+};
+
+/** Everything in src/data, one key per file. */
+export type Content = {
+  catalog: { categories: Category[]; occasions: Occasion[]; products: Product[] };
+  ideas: { groups: IdeaGroup[] };
+  reviews: { intro: string; pendingNote: string; reviews: Review[] };
+  site: Site;
+  sizes: ImageSizes;
+};

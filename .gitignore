@@ -12,3 +12,9 @@ playwright-report/
 # Source PDFs hold customer names and faces, so they stay local
 assets-source/
 screenshots/
+
+# Made from the content before every build, see scripts/build-derived.mjs
+public/images/og/
+public/images/brand/logo-512.png
+src/app/icon.png
+src/app/apple-icon.png

@@ -7,7 +7,6 @@ const PDF = "assets-source/menkhet_website_photos.pdf";
 const LOGO = "assets-source/logo.png";
 const PRODUCTS = "public/images/products";
 const BRAND = "public/images/brand";
-const OG = "public/images/og";
 
 // Boxes are [left, top, right, bottom] in page pixels. `inset` removes the page's rounded corners.
 // The handkerchief and Christmas hoop crops leave out the couple's names and the customer's
@@ -63,33 +62,16 @@ async function disc(input, cx, cy, r, size) {
     .toBuffer();
 }
 
-async function shareCard(photo, emblem, out) {
-  const stitches = Buffer.from(
-    `<svg width="1200" height="630"><rect x="24" y="24" width="1152" height="582" rx="10" fill="none" stroke="#9C6F4B" stroke-width="4" stroke-dasharray="20 11" stroke-linecap="round"/></svg>`,
-  );
-  const right = await sharp(photo).resize(560, 534, { fit: "cover" }).toBuffer();
-  await sharp({ create: { width: 1200, height: 630, channels: 3, background: "#F7F1E8" } })
-    .composite([
-      { input: right, left: 592, top: 48 },
-      { input: await sharp(emblem).resize(340, 340).toBuffer(), left: 150, top: 145 },
-      { input: stitches, left: 0, top: 0 },
-    ])
-    .jpeg({ quality: 84, mozjpeg: true })
-    .toFile(out);
-}
-
-await Promise.all([PRODUCTS, BRAND, OG].map((d) => mkdir(d, { recursive: true })));
+await Promise.all([PRODUCTS, BRAND].map((d) => mkdir(d, { recursive: true })));
 const pages = pagesFrom(await readFile(PDF));
 if (pages.length !== 17) throw new Error(`Expected 17 pages in the photo PDF, found ${pages.length}`);
 
 const emblem = await disc(LOGO, 627, 437, 344, 512);
 await sharp(emblem).webp({ quality: 82 }).toFile(`${BRAND}/logo.webp`);
 await sharp(emblem).resize(160).webp({ quality: 82 }).toFile(`${BRAND}/logo-small.webp`);
-await sharp(emblem).resize(180, 180).flatten({ background: "#F7F1E8" }).png().toFile("src/app/apple-icon.png");
-await sharp(emblem).resize(96, 96).png().toFile("src/app/icon.png");
-await sharp(emblem).resize(512, 512).png({ palette: true }).toFile(`${BRAND}/logo-512.png`);
 
-const sizes = {};
+// Photos added from the dashboard live in the same file, so only this script's own entries change.
+const sizes = JSON.parse(await readFile("src/data/image-sizes.json", "utf8"));
 for (const [name, page, [l, t, r, b]] of SHOTS) {
   const cropped = await sharp(pages[page - 1])
     .extract({ left: l + INSET, top: t + INSET, width: r - l - INSET * 2, height: b - t - INSET * 2 })
@@ -100,14 +82,12 @@ for (const [name, page, [l, t, r, b]] of SHOTS) {
   // 720 is what phones load first, on dense screens that hide compression, so it is squeezed harder.
   for (const w of widths) await sharp(cropped.data).resize(w).webp({ quality: w === 720 ? 68 : 78, effort: 6 }).toFile(`${PRODUCTS}/${name}-${w}.webp`);
   sizes[name] = { width, height, widths };
-  if (name.endsWith("-1")) await shareCard(cropped.data, emblem, `${OG}/${name.slice(0, -2)}.jpg`);
 }
 
 // Hero: the linen inside the lotus hoop, framed on the site by the stitched ring.
 const lotus = await disc(pages[16], 335, 888, 262, 760);
 await sharp(lotus).sharpen({ sigma: 0.8 }).webp({ quality: 78, effort: 6 }).toFile(`${BRAND}/hero-lotus-760.webp`);
 await sharp(lotus).resize(480).webp({ quality: 78, effort: 6 }).toFile(`${BRAND}/hero-lotus-480.webp`);
-await shareCard(await sharp(pages[16]).extract({ left: 84, top: 600, width: 510, height: 560 }).toBuffer(), emblem, `${OG}/default.jpg`);
 
 // Linen weave tile for the beige bands.
 const T = 96;
@@ -124,4 +104,3 @@ for (let y = 0; y < T; y++)
 await sharp(weave, { raw: { width: T, height: T, channels: 4 } }).png({ compressionLevel: 9 }).toFile(`${BRAND}/linen.png`);
 
 await writeFile("src/data/image-sizes.json", JSON.stringify(sizes, null, 2) + "\n");
-console.log(sizes);

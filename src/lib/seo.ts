@@ -30,7 +30,7 @@ export const organizationSchema = {
   url: absolute("/"),
   logo: absolute("/images/brand/logo-512.png"),
   description: site.description,
-  sameAs: [site.contact.tiktokUrl],
+  sameAs: [site.contact.tiktokUrl, site.contact.instagramUrl, site.contact.facebookUrl].filter(Boolean),
 };
 
 export const websiteSchema = {

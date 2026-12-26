@@ -1,6 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import catalog from "../src/data/catalog.json";
-import ideas from "../src/data/ideas.json";
+import { catalog, ideas } from "./content";
 
 const PAGES = ["", "gallery/", "custom/", "reviews/", "about/", "product/letter-h-hoop/", "product/wedding-handkerchief/"];
 const SHOWN = catalog.products.filter((p) => p.visible);

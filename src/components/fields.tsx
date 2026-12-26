@@ -23,14 +23,16 @@ const describe = ({ id, error, hint }: Pick<Common, "id" | "error" | "hint">) =>
   "aria-describedby": error ? `${id}-error` : hint ? `${id}-hint` : undefined,
 });
 
-type TextProps = Common & { type?: "text" | "tel" | "date"; autoComplete?: string; maxLength?: number };
+type TextProps = Common & { type?: "text" | "tel" | "date" | "password" | "url"; inputMode?: "numeric"; dir?: "ltr"; autoComplete?: string; maxLength?: number };
 
-export function TextField({ type = "text", autoComplete, maxLength = 120, onChange, value, ...rest }: TextProps) {
+export function TextField({ type = "text", inputMode, dir, autoComplete, maxLength = 120, onChange, value, ...rest }: TextProps) {
   return (
     <Wrap {...rest}>
       <input
         id={rest.id}
         type={type}
+        inputMode={inputMode}
+        dir={dir}
         value={value}
         maxLength={type === "date" ? undefined : maxLength}
         required={rest.required}
@@ -43,10 +45,10 @@ export function TextField({ type = "text", autoComplete, maxLength = 120, onChan
   );
 }
 
-export function TextArea({ onChange, value, maxLength = 1000, ...rest }: Common & { maxLength?: number }) {
+export function TextArea({ onChange, value, maxLength = 1000, rows = 5, ...rest }: Common & { maxLength?: number; rows?: number }) {
   return (
     <Wrap {...rest}>
-      <textarea id={rest.id} rows={5} value={value} maxLength={maxLength} required={rest.required} className="field" onChange={(event) => onChange(event.target.value)} {...describe(rest)} />
+      <textarea id={rest.id} rows={rows} value={value} maxLength={maxLength} required={rest.required} className="field" onChange={(event) => onChange(event.target.value)} {...describe(rest)} />
     </Wrap>
   );
 }

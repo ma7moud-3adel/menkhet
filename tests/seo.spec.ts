@@ -1,7 +1,6 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import catalog from "../src/data/catalog.json";
-import site from "../src/data/site.json";
+import { catalog, site } from "./content";
 
 const shown = catalog.products.filter((p) => p.visible);
 const attribute = (html: string, pattern: RegExp) => html.match(pattern)?.[1] ?? "";
@@ -36,8 +35,19 @@ test("sitemap and robots list the public pages", () => {
   expect(readFileSync("out/robots.txt", "utf8")).toContain(`${site.url}/sitemap.xml`);
 });
 
-test("hidden pieces stay out of the site until they have a photo", () => {
-  expect(catalog.products.find((p) => p.slug === "polaroid-hoop")?.visible).toBe(false);
-  expect(existsSync("out/product/polaroid-hoop/index.html")).toBe(false);
-  for (const file of ["sitemap.xml", "index.html", "gallery/index.html"]) expect(readFileSync(`out/${file}`, "utf8")).not.toMatch(/polaroid|البولارويد/);
+test("hidden pieces stay out of the site", () => {
+  for (const { slug } of catalog.products.filter((p) => !p.visible)) {
+    expect(existsSync(`out/product/${slug}/index.html`)).toBe(false);
+    for (const file of ["sitemap.xml", "index.html", "gallery/index.html"]) expect(readFileSync(`out/${file}`, "utf8")).not.toContain(slug);
+  }
+});
+
+test("the dashboard is closed to search engines and no public page mentions it", () => {
+  for (const page of ["menkhet-admin", "menkhet-admin/preview"]) {
+    expect(attribute(readFileSync(`out/${page}/index.html`, "utf8"), /name="robots" content="([^"]+)/)).toBe("noindex, nofollow");
+  }
+  // Naming the path in robots.txt would advertise it, and would stop engines from reading the noindex.
+  const publicFiles = readdirSync("out", { recursive: true, encoding: "utf8" }).filter((f) => /\.(html|xml|txt|webmanifest)$/.test(f) && !f.startsWith("menkhet-admin"));
+  expect(publicFiles.length).toBeGreaterThan(20);
+  for (const file of publicFiles) expect(readFileSync(`out/${file}`, "utf8"), file).not.toContain("menkhet-admin");
 });

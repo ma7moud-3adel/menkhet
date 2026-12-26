@@ -1,11 +1,7 @@
-import sizesJson from "@/data/image-sizes.json";
+import { photoPath, photoSize } from "@/lib/images";
 import { asset } from "@/lib/urls";
 
-type Size = { width: number; height: number; widths: number[] };
-const imageSizes: Record<string, Size | undefined> = sizesJson;
-
-export const photoFile = (id: string, width: number) => asset(`/images/products/${id}-${width}.webp`);
-export const photoSize = (id: string) => imageSizes[id];
+const photoFile = (id: string, width: number) => asset(photoPath(id, width));
 
 type Props = {
   id: string;
@@ -18,7 +14,7 @@ type Props = {
 };
 
 export function Photo({ id, alt, sizes, className, style, eager = false }: Props) {
-  const size = imageSizes[id];
+  const size = photoSize(id);
   if (!size) return null;
   const largest = size.widths[size.widths.length - 1] ?? size.width;
   return (
