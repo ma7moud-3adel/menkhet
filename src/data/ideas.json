@@ -1,0 +1,347 @@
+{
+  "groups": [
+    {
+      "id": "gifts",
+      "name": "هدايا بالاسم والتاريخ",
+      "text": "اسم مولود، تاريخ جواز، تخرج، أو أول يوم في البيت الجديد.",
+      "designs": [
+        {
+          "id": "newborn-moon",
+          "name": "طارة مولودة بالهلال والنجوم",
+          "image": "newborn-moon.webp",
+          "alt": "طارة متطرز عليها هلال ونجوم وورد بمبي واسم مولودة وتاريخ ميلادها",
+          "visible": true
+        },
+        {
+          "id": "wedding-handkerchief",
+          "name": "منديل كتب كتاب بالاسمين",
+          "image": "wedding-handkerchief.webp",
+          "alt": "منديل أبيض بحرف دانتيل متطرز عليه اسمين وتاريخ وورد أزرق",
+          "visible": true
+        },
+        {
+          "id": "newborn-bunny",
+          "name": "طارة مولود بالأرنب",
+          "image": "newborn-bunny.webp",
+          "alt": "طارة متطرز عليها أرنب وسط ورد أزرق واسم مولود وتاريخ ميلاده",
+          "visible": true
+        },
+        {
+          "id": "two-names-heart",
+          "name": "اسمين وقلب",
+          "image": "two-names-heart.webp",
+          "alt": "طارة متطرز عليها قلب أحمر بين اسمين وتاريخ وفرعين ورد",
+          "visible": true
+        },
+        {
+          "id": "graduation",
+          "name": "هدية تخرج بالاسم والدفعة",
+          "image": "graduation.webp",
+          "alt": "طارة تخرج متطرز عليها كاب فوق كتب واسم الخريجة وسنة الدفعة",
+          "visible": true
+        },
+        {
+          "id": "new-home",
+          "name": "بيت العيلة وتاريخه",
+          "image": "new-home.webp",
+          "alt": "طارة متطرز عليها بيت وقدامه ورد واسم العيلة وسنة البيت",
+          "visible": true
+        },
+        {
+          "id": "mothers-day",
+          "name": "وردة باسم كل ابن لماما",
+          "image": "mothers-day.webp",
+          "alt": "طارة متطرز عليها بوكيه من تلات وردات وعلى كل ساق اسم",
+          "visible": true
+        },
+        {
+          "id": "ramadan-lantern",
+          "name": "هلال وفانوس رمضان",
+          "image": "ramadan-lantern.webp",
+          "alt": "طارة كحلي متطرز عليها هلال وفانوس ونجوم بخيط دهبي",
+          "visible": true
+        },
+        {
+          "id": "christmas-tree",
+          "name": "شجرة كريسماس باسم العيلة",
+          "image": "christmas-tree.webp",
+          "alt": "طارة متطرز عليها شجرة كريسماس واسم العيلة",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "beanies",
+      "name": "بيني وسكارف",
+      "text": "وردة أو حرف أو فرع صغير على الطرف، بلون يليق على لبسك.",
+      "designs": [
+        {
+          "id": "beanie-daisies",
+          "name": "بيني بالمارجريت",
+          "image": "beanie-daisies.webp",
+          "alt": "بيني كريمي متطرز على طرفه ورد مارجريت أبيض",
+          "visible": true
+        },
+        {
+          "id": "scarf-berries",
+          "name": "سكارف بفرع توت أحمر",
+          "image": "scarf-berries.webp",
+          "alt": "سكارف تريكو بيج متطرز عليه فرع أخضر وتوت أحمر",
+          "visible": true
+        },
+        {
+          "id": "beanie-lavender",
+          "name": "بيني باللافندر والنحلة",
+          "image": "beanie-lavender.webp",
+          "alt": "بيني بمبي متطرز عليه لافندر ونحلة صغيرة",
+          "visible": true
+        },
+        {
+          "id": "scarf-chamomile",
+          "name": "سكارف بحرف كله ورد",
+          "image": "scarf-chamomile.webp",
+          "alt": "سكارف زيتي متطرز على حرفه ورد كاموميل أبيض",
+          "visible": true
+        },
+        {
+          "id": "beanie-letter",
+          "name": "بيني بحرفك",
+          "image": "beanie-letter.webp",
+          "alt": "بيني رمادي غامق متطرز عليه حرف A أبيض",
+          "visible": true
+        },
+        {
+          "id": "scarf-letter",
+          "name": "سكارف رجالي بحرفك",
+          "image": "scarf-letter.webp",
+          "alt": "سكارف كحلي بشراشيب متطرز عليه حرف M",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "keychains",
+      "name": "ميداليات وكي تشين",
+      "text": "طارة قد كف الإيد، تمشي معاك في كل حتة.",
+      "designs": [
+        {
+          "id": "keychain-letter",
+          "name": "كي تشين بحرفك وورد",
+          "image": "keychain-letter.webp",
+          "alt": "كي تشين طارة صغيرة متطرز عليها حرف M وورد مارجريت",
+          "visible": true
+        },
+        {
+          "id": "keychain-cat",
+          "name": "كي تشين بقطتك واسمها",
+          "image": "keychain-cat.webp",
+          "alt": "كي تشين طارة صغيرة متطرز عليها وش قطة واسمها",
+          "visible": true
+        },
+        {
+          "id": "keychain-cartouche",
+          "name": "كي تشين خرطوش فرعوني",
+          "image": "keychain-cartouche.webp",
+          "alt": "كي تشين أسود متطرز عليه خرطوش هيروغليفي بخيط دهبي",
+          "visible": true
+        },
+        {
+          "id": "ornament-name",
+          "name": "ميدالية بالاسم تتعلق على الشجرة",
+          "image": "ornament-name.webp",
+          "alt": "طارة صغيرة متعلقة على شجرة كريسماس متطرز عليها اسم وسنة",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "totes",
+      "name": "شنط توت باج",
+      "text": "شنطة قماش تشيل كل حاجتك، والرسمة اللي عليها بتاعتك لوحدك.",
+      "designs": [
+        {
+          "id": "tote-wildflowers",
+          "name": "توت باج ببوكيه ورد بري",
+          "image": "tote-wildflowers.webp",
+          "alt": "شنطة قماش بيضا متطرز عليها بوكيه ورد بري",
+          "visible": true
+        },
+        {
+          "id": "tote-sunflowers",
+          "name": "توت باج بعباد الشمس",
+          "image": "tote-sunflowers.webp",
+          "alt": "شنطة قماش سودا متطرز عليها تلات وردات عباد شمس",
+          "visible": true
+        },
+        {
+          "id": "tote-cat",
+          "name": "توت باج بقطة بخط واحد",
+          "image": "tote-cat.webp",
+          "alt": "شنطة قماش متطرز عليها قطة بخط أسود وحرف L",
+          "visible": true
+        },
+        {
+          "id": "tote-drawing",
+          "name": "رسمة ابنك على شنطة",
+          "image": "tote-drawing.webp",
+          "alt": "شنطة قماش متطرز عليها رسمة قطة برتقالي بخطوط زي رسم الأطفال",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "clothes",
+      "name": "تطريز على ملابسك",
+      "text": "ابعت لنا القطعة اللي بتحبها، ونرجعها لك بشكل جديد.",
+      "designs": [
+        {
+          "id": "jeans-pocket",
+          "name": "مارجريت على جيب الجينز",
+          "image": "jeans-pocket.webp",
+          "alt": "جيب جينز متطرز عليه ورد مارجريت أبيض طالع منه",
+          "visible": true
+        },
+        {
+          "id": "shirt-pocket",
+          "name": "جنينة في جيب القميص",
+          "image": "shirt-pocket.webp",
+          "alt": "قميص أبيض متطرز فوق جيبه صف ورد بري ملون",
+          "visible": true
+        },
+        {
+          "id": "denim-collar",
+          "name": "ياقة جينز بفرع توت",
+          "image": "denim-collar.webp",
+          "alt": "ياقة قميص جينز متطرز على طرفها فرع توت أحمر",
+          "visible": true
+        },
+        {
+          "id": "jeans-knee",
+          "name": "ورد حوالين قطع الجينز",
+          "image": "jeans-knee.webp",
+          "alt": "ركبة جينز مقطوعة متطرز حواليها ورد ملون",
+          "visible": true
+        },
+        {
+          "id": "sweater-neckline",
+          "name": "بلوفر بورد حوالين الرقبة",
+          "image": "sweater-neckline.webp",
+          "alt": "بلوفر رمادي متطرز حوالين رقبته ورد كاموميل",
+          "visible": true
+        },
+        {
+          "id": "jeans-cuff",
+          "name": "تيوليب على تنية البنطلون",
+          "image": "jeans-cuff.webp",
+          "alt": "تنية بنطلون جينز متطرز عليها صف تيوليب أحمر وبمبي",
+          "visible": true
+        },
+        {
+          "id": "cap-daisies",
+          "name": "كاب بالمارجريت",
+          "image": "cap-daisies.webp",
+          "alt": "كاب أسود متطرز عليه ورد مارجريت أبيض",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "stories",
+      "name": "لوحات بحكايتك",
+      "text": "صورة، رسمة، أو سطر بخط إيد حد غالي. تبعته ونطرزه زي ما هو.",
+      "designs": [
+        {
+          "id": "family-portrait",
+          "name": "عيلتك من غير ملامح",
+          "image": "family-portrait.webp",
+          "alt": "طارة متطرز عليها عيلة من أربع أفراد من غير ملامح وتحتهم أساميهم",
+          "visible": true
+        },
+        {
+          "id": "handwriting",
+          "name": "كلمة بخط إيد حد بتحبه",
+          "image": "handwriting.webp",
+          "alt": "طارة متطرز عليها جملة بخط إيد: love you always, Dad",
+          "visible": true
+        },
+        {
+          "id": "child-drawing",
+          "name": "رسمة ابنك زي ما رسمها",
+          "image": "child-drawing.webp",
+          "alt": "طارة متطرز عليها رسمة أطفال لعيلة والرسمة الأصلية جنبها",
+          "visible": true
+        },
+        {
+          "id": "cartouche-lotus",
+          "name": "خرطوش وزهرتين لوتس",
+          "image": "cartouche-lotus.webp",
+          "alt": "طارة متطرز عليها خرطوش هيروغليفي بين زهرتين لوتس زرق",
+          "visible": true
+        },
+        {
+          "id": "cat-line",
+          "name": "حيوانك الأليف بخط واحد",
+          "image": "cat-line.webp",
+          "alt": "طارة متطرز عليها قطة بخط أسود واحد واسمها",
+          "visible": true
+        },
+        {
+          "id": "scarab-frame",
+          "name": "برواز الجعران المجنح",
+          "image": "scarab-frame.webp",
+          "alt": "برواز دهبي جواه قماش كحلي متطرز عليه جعران مجنح وخرطوش وبردي",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "name": "لبيتك ومكتبك",
+      "text": "ساعة حيطة، فاصل كتاب، أو جراب موبايل.",
+      "designs": [
+        {
+          "id": "clock-night",
+          "name": "ساعة حيطة بليل ونجوم",
+          "image": "clock-night.webp",
+          "alt": "ساعة حيطة في طارة كحلي متطرز عليها هلال ونجوم دهبي",
+          "visible": true
+        },
+        {
+          "id": "bookmark-lavender",
+          "name": "فاصل كتاب باللافندر",
+          "image": "bookmark-lavender.webp",
+          "alt": "فاصل كتاب متطرز عليه لافندر وبشرابة موف",
+          "visible": true
+        },
+        {
+          "id": "phone-wildflowers",
+          "name": "جراب موبايل بورد بري",
+          "image": "phone-wildflowers.webp",
+          "alt": "جراب موبايل شفاف جواه قماش متطرز عليه ورد بري",
+          "visible": true
+        },
+        {
+          "id": "clock-wreath",
+          "name": "ساعة حيطة بإكليل ورد",
+          "image": "clock-wreath.webp",
+          "alt": "ساعة حيطة في طارة متطرز عليها إكليل ورد",
+          "visible": true
+        },
+        {
+          "id": "bookmark-corner",
+          "name": "فاصل ركن بحرفك",
+          "image": "bookmark-corner.webp",
+          "alt": "فاصل كتاب على شكل ركن متطرز عليه وردة حمرا وحرف H",
+          "visible": true
+        },
+        {
+          "id": "phone-lavender",
+          "name": "جراب موبايل باللافندر",
+          "image": "phone-lavender.webp",
+          "alt": "جراب موبايل قماش متطرز عليه لافندر ونحلة",
+          "visible": true
+        }
+      ]
+    }
+  ]
+}

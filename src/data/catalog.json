@@ -1,0 +1,457 @@
+{
+  "categories": [
+    {
+      "id": "letters",
+      "name": "طارات الحروف",
+      "blurb": "أول حرف من الاسم، وحواليه ورد",
+      "cover": {
+        "image": "letter-h-hoop-1",
+        "focus": "44% 62%",
+        "zoom": 1.45
+      }
+    },
+    {
+      "id": "wearables",
+      "name": "ملابس مطرزة يدوياً",
+      "blurb": "جينز وقمصان وبلوفرات بورد مجسم",
+      "cover": {
+        "image": "denim-jacket-1",
+        "focus": "50% 14%",
+        "zoom": 1.7
+      }
+    },
+    {
+      "id": "gifts",
+      "name": "هدايا المناسبات",
+      "blurb": "كتب كتاب وكريسماس وأيام تستاهل تفتكرها",
+      "cover": {
+        "image": "virgin-mary-hoop-1",
+        "focus": "46% 52%",
+        "zoom": 1.32
+      }
+    },
+    {
+      "id": "custom-art",
+      "name": "لوحات بفكرتك",
+      "blurb": "الفكرة منك والخيط علينا",
+      "cover": {
+        "image": "itachi-hoop-1",
+        "focus": "50% 45%",
+        "zoom": 1.3
+      }
+    }
+  ],
+  "occasions": [
+    {
+      "id": "newborn",
+      "name": "مولود"
+    },
+    {
+      "id": "wedding",
+      "name": "خطوبة وفرح"
+    },
+    {
+      "id": "new-home",
+      "name": "بيت جديد"
+    },
+    {
+      "id": "graduation",
+      "name": "تخرج"
+    },
+    {
+      "id": "valentine",
+      "name": "عيد الحب"
+    },
+    {
+      "id": "ramadan-eid",
+      "name": "رمضان والعيد"
+    },
+    {
+      "id": "mothers-day",
+      "name": "عيد الأم"
+    },
+    {
+      "id": "christmas",
+      "name": "الكريسماس"
+    },
+    {
+      "id": "back-to-school",
+      "name": "رجوع المدارس"
+    }
+  ],
+  "products": [
+    {
+      "slug": "letter-h-hoop",
+      "name": "طارة حرف H",
+      "category": "letters",
+      "occasions": [
+        "newborn",
+        "new-home",
+        "graduation",
+        "mothers-day"
+      ],
+      "summary": "طارة خشب، والحرف فاضي بلون القماش وحواليه ورد.",
+      "story": "الحرف هنا مش متطرز، ده القماش نفسه.\nعباد الشمس والورد البمبي والنبيتي واللافندر هم اللي رسموه من بره.",
+      "price": {
+        "mode": "from",
+        "amount": 850
+      },
+      "images": [
+        {
+          "id": "letter-h-hoop-1",
+          "alt": "طارة خشب متطرز عليها ورد وعباد شمس حوالين حرف H فاضي، على قطيفة بني"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "slug": "lotus-hoop",
+      "name": "لوحة اللوتس",
+      "category": "custom-art",
+      "occasions": [
+        "new-home",
+        "ramadan-eid",
+        "graduation"
+      ],
+      "summary": "لوتس أزرق على عمود دهبي، وحواليه أعمدة هيروغليفي.",
+      "story": "زهرة اللوتس طالعة بورقها الأخضر على عمود دهبي زي أعمدة المعابد.\nوعلى الجنبين رموز هيروغليفي بخيط هادي ما يغطيش على الوردة.",
+      "price": {
+        "mode": "from",
+        "amount": 1900
+      },
+      "images": [
+        {
+          "id": "lotus-hoop-1",
+          "alt": "لوحة تطريز في طارة خشب: زهرة لوتس زرقا على عمود دهبي وحواليها رموز هيروغليفي"
+        },
+        {
+          "id": "lotus-hoop-2",
+          "alt": "لوحة اللوتس واقفة جنب مركب خشب وتمثال كاتب مصري"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "slug": "denim-jacket",
+      "name": "جاكيت الجينز",
+      "category": "wearables",
+      "occasions": [
+        "valentine",
+        "back-to-school",
+        "graduation"
+      ],
+      "summary": "جاكيت غامق قصير بورد مجسم على الضهر وتيوليب على الجيوب.",
+      "story": "من قدام تيوليب صغير واقف على الجيوب.\nولما تلف، بوكيه ورد مجسم مستنيك على الضهر.",
+      "price": {
+        "mode": "from",
+        "amount": 1600
+      },
+      "images": [
+        {
+          "id": "denim-jacket-1",
+          "alt": "ضهر جاكيت جينز غامق متطرز عليه بوكيه ورد مجسم ملون"
+        },
+        {
+          "id": "denim-jacket-2",
+          "alt": "جاكيت الجينز من قدام وعلى جيوبه تيوليب صغير متطرز"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "slug": "letter-a-hoop",
+      "name": "طارة حرف A",
+      "category": "letters",
+      "occasions": [
+        "newborn",
+        "new-home",
+        "mothers-day"
+      ],
+      "summary": "طارة بيضا بفيونكة نبيتي، والحرف فرع أخضر مليان ورد.",
+      "story": "الحرف كله فرع أخضر ماشي على مهله.\nعليه عباد شمس ووردة برتقالي ووردة حمرا، وفوقه فيونكة نبيتي.",
+      "price": {
+        "mode": "from",
+        "amount": 650
+      },
+      "images": [
+        {
+          "id": "letter-a-hoop-1",
+          "alt": "طارة بيضا بفيونكة نبيتي وحرف A متطرز من فرع أخضر وورد"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "slug": "charity-sweatshirt",
+      "name": "سويت شيرت CHARITY",
+      "category": "wearables",
+      "occasions": [
+        "valentine",
+        "back-to-school"
+      ],
+      "summary": "سويت شيرت كريمي، وكل حرف في الكلمة مليان وردات مجسمة.",
+      "story": "الكلمة من بعيد حروف، ومن قريب وردات صغيرة لازقة في بعض.\nالألوان نازلة من البمبي للبني الغامق.",
+      "price": {
+        "mode": "from",
+        "amount": 1500
+      },
+      "images": [
+        {
+          "id": "charity-sweatshirt-1",
+          "alt": "سويت شيرت كريمي متطرز عليه كلمة CHARITY بوردات مجسمة من البمبي للبني"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "slug": "letter-m-hoop",
+      "name": "طارة حرف M",
+      "category": "letters",
+      "occasions": [
+        "newborn",
+        "new-home",
+        "back-to-school"
+      ],
+      "summary": "طارة برتقالي، والحرف بخط كحلي وحواليه ورد صغير.",
+      "story": "خط كحلي واحد رسم الحرف من أوله لآخره.\nوالفرع الأخضر بورده الصغير لفّ حواليه.",
+      "price": {
+        "mode": "from",
+        "amount": 650
+      },
+      "images": [
+        {
+          "id": "letter-m-hoop-1",
+          "alt": "طارة برتقالي وحرف M متطرز بخط كحلي وحواليه فرع أخضر وورد"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "slug": "virgin-mary-hoop",
+      "name": "طارة العدرا",
+      "category": "gifts",
+      "occasions": [
+        "christmas",
+        "new-home",
+        "mothers-day"
+      ],
+      "summary": "العدرا بطرحة زرقا شايلة المسيح، وتحتهم ورد مجسم.",
+      "story": "العدرا بطرحتها الزرقا شايلة المسيح في حضنها.\nوتحتهم صف ورد مجسم بكل الألوان، وفوق الطارة فيونكة خضرا.",
+      "price": {
+        "mode": "from",
+        "amount": 1400
+      },
+      "images": [
+        {
+          "id": "virgin-mary-hoop-1",
+          "alt": "طارة خشب بفيونكة خضرا متطرز عليها العدرا بطرحة زرقا شايلة المسيح وتحتهم ورد مجسم"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "slug": "wedding-handkerchief",
+      "name": "منديل كتب الكتاب",
+      "category": "gifts",
+      "occasions": [
+        "wedding"
+      ],
+      "summary": "منديل أبيض بحرف دانتيل، عليه اسم العروسين وتاريخ اليوم.",
+      "story": "فرعين ورد، وبينهم اسمين وتاريخ يوم ما يتنساش.\nالمنديل أبيض وحرفه دانتيل، والأسماء بتتكتب زي ما تحبوا.",
+      "price": {
+        "mode": "from",
+        "amount": 550
+      },
+      "images": [
+        {
+          "id": "wedding-handkerchief-1",
+          "alt": "منديل كتب كتاب أبيض بحرف دانتيل ومتطرز عليه فرع ورد أبيض وورق أخضر"
+        },
+        {
+          "id": "wedding-handkerchief-2",
+          "alt": "تفصيلة من فرع الورد المتطرز على منديل كتب الكتاب"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "slug": "daisy-jeans",
+      "name": "جينز المارجريت",
+      "category": "wearables",
+      "occasions": [
+        "back-to-school",
+        "valentine"
+      ],
+      "summary": "مارجريت بمبي وأبيض فوق الجيب، وفرنشة خيوط ملونة على حافته.",
+      "story": "مارجريت مرمية فوق الجيب كأنها طلعت لوحدها.\nوعلى حافة الجيب فرنشة بكل ألوان الخيط.",
+      "price": {
+        "mode": "from",
+        "amount": 1100
+      },
+      "images": [
+        {
+          "id": "daisy-jeans-1",
+          "alt": "جينز أزرق متطرز عليه ورد مارجريت بمبي وأبيض وفرنشة خيوط ملونة على الجيب"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "slug": "red-bandana",
+      "name": "الباندانة الحمرا",
+      "category": "wearables",
+      "occasions": [
+        "valentine",
+        "mothers-day",
+        "back-to-school"
+      ],
+      "summary": "باندانة مثلثة للشعر عليها بوكيه ورد بري.",
+      "story": "بوكيه ورد بري مربوط بخيط على قماش أحمر.\nتتلبس على الشعر، والبوكيه ييجي في النص بالظبط.",
+      "price": {
+        "mode": "fixed",
+        "amount": 350
+      },
+      "images": [
+        {
+          "id": "red-bandana-1",
+          "alt": "بنت من ضهرها لابسة باندانة حمرا متطرز عليها بوكيه ورد بري"
+        },
+        {
+          "id": "red-bandana-2",
+          "alt": "الباندانة الحمرا مفرودة على كرسي خشب"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "slug": "christmas-hoop",
+      "name": "طارة الكريسماس",
+      "category": "gifts",
+      "occasions": [
+        "christmas"
+      ],
+      "summary": "إطار متطرز بإكليل كريسماس حوالين صورة من اختيارك.",
+      "story": "شجرة وهدايا وورق أخضر متطرزين حوالين مكان فاضي.\nالمكان ده لصورتك إنت، تبعتها ونركبها جوه الإطار.",
+      "price": {
+        "mode": "from",
+        "amount": 950
+      },
+      "images": [
+        {
+          "id": "christmas-hoop-1",
+          "alt": "طارة خشب متطرز عليها إكليل كريسماس وشجرة وهدايا وفي النص مكان فاضي للصورة"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "slug": "grey-pullover",
+      "name": "البلوفر الرمادي",
+      "category": "wearables",
+      "occasions": [
+        "mothers-day",
+        "back-to-school"
+      ],
+      "summary": "بلوفر تريكو، وصفين ورد صغير نازلين في النص.",
+      "story": "صفين ورد صغير بورق أخضر ماشيين مع ضفيرة التريكو.\nلون هادي، والورد هو اللي بيتكلم.",
+      "price": {
+        "mode": "from",
+        "amount": 1300
+      },
+      "images": [
+        {
+          "id": "grey-pullover-1",
+          "alt": "بلوفر تريكو رمادي متطرز عليه صفين ورد صغير بورق أخضر"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "slug": "tulip-lace-jeans",
+      "name": "جينز التيوليب والدانتيل",
+      "category": "wearables",
+      "occasions": [
+        "graduation",
+        "valentine"
+      ],
+      "summary": "جينز قديم اتعمل من جديد: قصاقيص فاتح وغامق وتيوليب ودانتيل.",
+      "story": "ده جينز العميل نفسه، دخل عندنا قديم وخرج حاجة تانية.\nقصاقيص فاتح وغامق، وتيوليب صغير ماشي على الخياطة، ودانتيل في الآخر.",
+      "price": {
+        "mode": "from",
+        "amount": 1800
+      },
+      "images": [
+        {
+          "id": "tulip-lace-jeans-1",
+          "alt": "جينز معاد تدويره من قصاقيص فاتح وغامق ومتطرز عليه تيوليب صغير وآخره دانتيل"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "slug": "white-shirt",
+      "name": "القميص الأبيض",
+      "category": "wearables",
+      "occasions": [
+        "mothers-day",
+        "graduation"
+      ],
+      "summary": "وردة صغيرة متطرزة بخيط كل زرار.",
+      "story": "بدل الخيط الأبيض العادي، كل زرار متخيط على شكل وردة.\nأربع زراير، وأربع وردات بألوان مختلفة وساق أخضر.",
+      "price": {
+        "mode": "from",
+        "amount": 900
+      },
+      "images": [
+        {
+          "id": "white-shirt-1",
+          "alt": "قميص أبيض وعلى كل زرار وردة صغيرة متطرزة بساق أخضر"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "slug": "itachi-hoop",
+      "name": "لوحة إيتاتشي",
+      "category": "custom-art",
+      "occasions": [
+        "graduation"
+      ],
+      "summary": "قماش كحلي في طارة بيضاوية برموز إيتاتشي واسمه بالياباني.",
+      "story": "علامة كونوها، وسحابة الأكاتسكي، ومروحة الأوتشيها، والاسم بالياباني.\nكانت فكرة عميل بيحب ناروتو، وطلعت لوحة.",
+      "price": {
+        "mode": "hidden",
+        "amount": null
+      },
+      "images": [
+        {
+          "id": "itachi-hoop-1",
+          "alt": "لوحة إيتاتشي: علامة كونوها وسحابة الأكاتسكي ومروحة الأوتشيها على قماش كحلي في طارة بيضاوية"
+        },
+        {
+          "id": "itachi-hoop-2",
+          "alt": "لوحة إيتاتشي متعلقة على الحيطة"
+        }
+      ],
+      "visible": true
+    },
+    {
+      "slug": "polaroid-hoop",
+      "name": "طارة البولارويد",
+      "category": "gifts",
+      "occasions": [
+        "valentine",
+        "wedding",
+        "mothers-day"
+      ],
+      "summary": "صورة بولارويد ماسكاها أربع جيوب متطرزة وحواليها إكليل ورد.",
+      "story": "أربع جيوب صغيرة متطرزة ماسكة صورة البولارويد من أركانها.\nوإكليل ورد حواليها، والصورة تتغير وقت ما تحب.",
+      "price": {
+        "mode": "from",
+        "amount": 900
+      },
+      "images": [],
+      "visible": false
+    }
+  ]
+}

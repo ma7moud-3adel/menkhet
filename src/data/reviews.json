@@ -1,0 +1,41 @@
+{
+  "intro": "رسايل ناس استلموا قطعهم، منشورة بإذنهم وبنفس كلامهم.",
+  "pendingNote": "بنستأذن أصحاب القطع اللي وصلت ننشر رسايلهم زي ما كتبوها، وهتنزل هنا أول ما يوافقوا.",
+  "reviews": [
+    {
+      "id": "review-charity-sweatshirt",
+      "product": "charity-sweatshirt",
+      "text": "",
+      "author": "",
+      "published": false
+    },
+    {
+      "id": "review-denim-jacket",
+      "product": "denim-jacket",
+      "text": "",
+      "author": "",
+      "published": false
+    },
+    {
+      "id": "review-letter-a-hoop",
+      "product": "letter-a-hoop",
+      "text": "",
+      "author": "",
+      "published": false
+    },
+    {
+      "id": "review-tulip-lace-jeans",
+      "product": "tulip-lace-jeans",
+      "text": "",
+      "author": "",
+      "published": false
+    },
+    {
+      "id": "review-wedding-handkerchief",
+      "product": "wedding-handkerchief",
+      "text": "",
+      "author": "",
+      "published": false
+    }
+  ]
+}

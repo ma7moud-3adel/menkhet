@@ -1,0 +1,47 @@
+{
+  "name": "منخت",
+  "nameLatin": "Menkhet",
+  "url": "https://ma7moud-3adel.github.io/menkhet",
+  "title": "منخت | تطريز يدوي مصري على الطلب",
+  "description": "طارات حروف وملابس مطرزة وهدايا مناسبات ولوحات بفكرتك. تطريز يدوي مصري، وكل قطعة بتتعمل مرة واحدة على طلبك.",
+  "logo": "/images/brand/logo.webp",
+  "logoSmall": "/images/brand/logo-small.webp",
+  "contact": {
+    "whatsapp": "",
+    "tiktokHandle": "@menkhet",
+    "tiktokUrl": "https://www.tiktok.com/@menkhet"
+  },
+  "webhookUrl": "",
+  "demoPrices": true,
+  "navigation": [
+    {
+      "href": "/",
+      "label": "الرئيسية"
+    },
+    {
+      "href": "/gallery",
+      "label": "المعرض"
+    },
+    {
+      "href": "/custom",
+      "label": "تقدر تطلب إيه"
+    },
+    {
+      "href": "/reviews",
+      "label": "رسائل العملاء"
+    },
+    {
+      "href": "/about",
+      "label": "عن منخت"
+    }
+  ],
+  "footerText": "تطريز يدوي مصري. كل قطعة بتتعمل مرة واحدة، على طلب صاحبها.",
+  "home": {
+    "heroTitle": "بنطرّزها بالإيد،\nوباسمك إنت",
+    "heroText": "حروف ولبس وهدايا، كل قطعة فيهم بتتعمل مرة واحدة على طلب صاحبها.",
+    "heroProduct": "lotus-hoop",
+    "heroImage": "/images/brand/hero-lotus",
+    "heroAlt": "زهرة لوتس زرقا متطرزة على عمود دهبي وحواليها رموز هيروغليفي",
+    "highlight": "letter-h-hoop"
+  }
+}
