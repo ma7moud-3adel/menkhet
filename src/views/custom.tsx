@@ -1,6 +1,5 @@
-import { Suspense } from "react";
 import { Carousel } from "@/components/carousel";
-import { CustomForm, CustomFormFromUrl } from "@/components/custom-form";
+import { CustomForm } from "@/components/custom-form";
 import { IdeaLink } from "@/components/idea-link";
 import { PageTitle } from "@/components/page-title";
 import { Stitch } from "@/components/stitch";
@@ -55,9 +54,7 @@ export function CustomView() {
               <p className="mt-3 max-w-md">املا اللي تعرفه، وهيتكتب لك في رسالة واتساب جاهزة. بنرد عليك ونتفق على الشكل والسعر قبل أول غرزة.</p>
               <Stitch className="mt-6 max-w-52" />
             </div>
-            <Suspense fallback={<CustomForm {...form} />}>
-              <CustomFormFromUrl {...form} />
-            </Suspense>
+            <CustomForm {...form} />
           </div>
         </div>
       </section>

@@ -1,38 +1,49 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { Suspense, useEffectEvent, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { isValidPhone } from "@/lib/format";
 import { customMessage, notifyWebhook, openInNewTab, whatsappUrl } from "@/lib/order";
 import { SelectField, TextArea, TextField } from "./fields";
 import { WhatsAppIcon } from "./icons";
 
 type Props = { groups: { name: string; designs: { id: string; name: string }[] }[]; occasions: string[] };
-type Linked = { type: string; design: string };
 type Errors = Partial<Record<"type" | "details" | "name" | "phone", string>>;
 const OTHER = "حاجة تانية في دماغي";
 
-const NONE: Linked = { type: "", design: "" };
+const EMPTY = { type: "", design: "", occasion: "", date: "", details: "", name: "", phone: "", city: "" };
 
-/** Preselects the design named in ?idea=, so each picture can link straight to the form. */
-export function CustomFormFromUrl(props: Props) {
+/** Reads ?idea=, so each picture can link straight to the form. It sits beside the fields, so waiting for the link never replaces them. */
+function IdeaFromUrl({ onChoose }: { onChoose: (idea: string) => void }) {
   const idea = useSearchParams().get("idea");
-  const group = props.groups.find((g) => g.designs.some((d) => d.id === idea));
-  const design = group?.designs.find((d) => d.id === idea);
-  return <CustomForm {...props} linked={group && design ? { type: group.name, design: design.name } : NONE} />;
+  const choose = useEffectEvent(onChoose);
+  useLayoutEffect(() => {
+    if (idea) choose(idea);
+  }, [idea]);
+  return null;
 }
 
-export function CustomForm({ groups, occasions, linked = NONE }: Props & { linked?: Linked }) {
-  const [request, setRequest] = useState({ ...linked, occasion: "", date: "", details: "", name: "", phone: "", city: "" });
-  const [lastDesign, setLastDesign] = useState(linked.design);
+export function CustomForm({ groups, occasions }: Props) {
+  const [request, setRequest] = useState(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
+  const form = useRef<HTMLFormElement>(null);
   const set = (field: keyof typeof request) => (value: string) => setRequest((r) => ({ ...r, [field]: value }));
 
+  // On a slow connection people start writing before the page is ready. Take that in, or the first update would empty the fields.
+  useLayoutEffect(() => {
+    const written = Object.keys(EMPTY).flatMap((field) => {
+      const input = form.current?.querySelector<HTMLInputElement>(`#order-${field}`);
+      return input?.value ? [[field, input.value]] : [];
+    });
+    if (written.length > 0) setRequest((r) => ({ ...r, ...Object.fromEntries(written) }));
+  }, []);
+
   // Choosing another design changes only the type and design. Whatever the customer already wrote stays.
-  if (linked.design !== lastDesign) {
-    setLastDesign(linked.design);
-    if (linked.design) setRequest({ ...request, ...linked });
+  function choose(idea: string) {
+    const group = groups.find((g) => g.designs.some((d) => d.id === idea));
+    const design = group?.designs.find((d) => d.id === idea);
+    if (group && design) setRequest((r) => ({ ...r, type: group.name, design: design.name }));
   }
 
   // The link goes too, so choosing the same picture again still counts as a new choice.
@@ -59,7 +70,8 @@ export function CustomForm({ groups, occasions, linked = NONE }: Props & { linke
   }
 
   return (
-    <form onSubmit={send} noValidate className="space-y-5">
+    <form ref={form} onSubmit={send} noValidate className="space-y-5">
+      <Suspense><IdeaFromUrl onChoose={choose} /></Suspense>
       <div className="grid gap-5 sm:grid-cols-2">
         <SelectField id="order-type" label="عاوز إيه؟" placeholder="اختار من هنا" options={[...groups.map((g) => g.name), OTHER]} value={request.type} onChange={dropDesign} error={errors.type} required />
         <SelectField id="order-occasion" label="لأنهي مناسبة؟" placeholder="من غير مناسبة" options={occasions} value={request.occasion} onChange={set("occasion")} />

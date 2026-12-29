@@ -198,6 +198,35 @@ test("choosing another idea keeps what was already written", async ({ page }) =>
   await expect(page.getByLabel(/احكي لنا الفكرة/)).toHaveValue("وردة دهبي");
 });
 
+test("what is typed before the page finishes loading stays in the form", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/*.js", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("custom/?idea=beanie-daisies", { waitUntil: "commit" });
+  await page.getByLabel(/لأنهي مناسبة/).selectOption({ index: 1 });
+  const occasion = await page.getByLabel(/لأنهي مناسبة/).inputValue();
+  await page.getByLabel("اسمك").fill("كريم");
+  await page.getByLabel(/محتاجها يوم إيه/).fill("2027-02-14");
+  const details = page.getByLabel(/احكي لنا الفكرة/);
+  await details.fill("وردة دهبي");
+  release();
+
+  // The picture named in the link appears once the page is ready.
+  await expect(page.locator("#order")).toContainText("فكرة زي: بيني بالمارجريت");
+  await expect(details).toBeFocused();
+  await details.pressSequentially(" كبيرة");
+  await expect(details).toHaveValue("وردة دهبي كبيرة");
+
+  const capture = await captureWhatsApp(page);
+  const url = await capture(() => page.getByRole("button", { name: "ابعت الفكرة على واتساب" }).click());
+  const message = url.searchParams.get("text");
+  for (const part of ["وردة دهبي كبيرة", "كريم", occasion, "فكرة زي: بيني بالمارجريت"]) expect(message).toContain(part);
+  await expect(page.getByLabel(/محتاجها يوم إيه/)).toHaveValue("2027-02-14");
+});
+
 test("the Back button closes the cart", async ({ page }) => {
   await page.goto("gallery/");
   await page.getByRole("link", { name: /طارة حرف A/ }).click();
