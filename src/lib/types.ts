@@ -60,6 +60,8 @@ export type Site = {
   demoPrices: boolean;
   navigation: { href: string; label: string }[];
   footerText: string;
+  /** The day the New Year look was turned on, as 2027-12-25. Empty or missing while it is off. See config/seasonal.ts. */
+  newYearStart?: string;
   home: { heroTitle: string; heroText: string; heroProduct: string; heroImage: string; heroAlt: string; highlight: string };
 };
 

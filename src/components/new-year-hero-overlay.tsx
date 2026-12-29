@@ -1,9 +1,9 @@
 "use client";
 
 import { useSyncExternalStore, type CSSProperties } from "react";
-import { isNewYearThemeActive } from "@/config/seasonal";
-import { asset } from "@/lib/urls";
+import { NEW_YEAR_DURATION_DAYS, isNewYearThemeActive, newYearStart } from "@/config/seasonal";
 import styles from "./new-year-hero-overlay.module.css";
+import { NewYearSnowman } from "./new-year-snowman";
 
 /** Spread by fixed steps instead of at random, so the server and the browser draw the same snow. */
 const FLAKES = Array.from({ length: 36 }, (_, i) => {
@@ -23,18 +23,19 @@ const FLAKES = Array.from({ length: 36 }, (_, i) => {
 const never = () => () => {};
 const inStaticPage = () => true;
 
+/** The page may have been built before the two weeks ended. This hides the look before it is painted, and React removes it a moment later. */
+const HIDE_WHEN_OVER = `(o=>{if(!o.dataset.newYear)return;const s=new Date(o.dataset.newYear+"T00:00"),e=new Date(s);e.setDate(e.getDate()+${NEW_YEAR_DURATION_DAYS});const n=Date.now();o.hidden=!(n>=s&&n<e)})(document.currentScript.parentElement)`;
+
 /** Snow and a felt snowman behind the hero's content. The page is static, so only the browser can tell when the two weeks are over. */
-export function NewYearHeroOverlay() {
-  const isActive = useSyncExternalStore(never, isNewYearThemeActive, inStaticPage);
+export function NewYearHeroOverlay({ start }: { start?: string }) {
+  const isActive = useSyncExternalStore(never, () => isNewYearThemeActive(start), inStaticPage);
   if (!isActive) return null;
 
   return (
-    <div className={styles.overlay} data-new-year aria-hidden="true">
+    <div className={styles.overlay} data-new-year={newYearStart(start)} aria-hidden="true" suppressHydrationWarning>
+      <script dangerouslySetInnerHTML={{ __html: HIDE_WHEN_OVER }} />
       {FLAKES.map((flake, i) => <span key={i} className={styles.flake} style={flake} />)}
-      <span className={styles.snowman}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset("/images/seasonal/snowman.webp")} alt="" width={440} height={565} fetchPriority="low" />
-      </span>
+      <span className={styles.snowman}><NewYearSnowman /></span>
     </div>
   );
 }

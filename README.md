@@ -53,7 +53,7 @@ Everything the site says lives in `src/data`:
 | `catalog.json` | Categories and pieces. `"visible": false` hides a piece. A piece without a photo never shows |
 | `ideas.json` | Ideas on `/custom` |
 | `reviews.json` | Reviews. Only entries with text and `"published": true` appear |
-| `site.json` | WhatsApp number, links, home page text, highlighted piece |
+| `site.json` | WhatsApp number, links, home page text, highlighted piece, New Year look |
 | `image-sizes.json` | The widths of each product photo |
 
 To add an idea, put a square WebP of about 720 × 720 in `public/images/custom/`, then add an entry with its file name to a

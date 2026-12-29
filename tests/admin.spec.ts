@@ -556,3 +556,47 @@ test("photos can be dropped in, and a dropped file that is not one is refused", 
   await expect(page.getByRole("list", { name: "صور المنتج" }).getByRole("listitem")).toHaveCount(1);
   await expect(page.getByText(/الصور جاهزة/)).toBeVisible();
 });
+
+test("the New Year look is switched on, counts its days, ends, and is switched off", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-12-25T18:00"));
+  const github = await login(page);
+  const saved = () => github.json<Content["site"]>("site").newYearStart;
+  const card = page.getByRole("region", { name: "أجواء راس السنة" });
+  const button = card.getByRole("switch", { name: "شغّل أجواء راس السنة" });
+  await tab(page, "إعدادات الموقع");
+  await expect(button).not.toBeChecked();
+  await expect(publishButton(page)).toBeDisabled();
+
+  await button.click();
+  await expect(card.getByRole("status")).toContainText("هتظهر للزوار بعد ما تنشر");
+  const opened = page.waitForEvent("popup");
+  await page.getByRole("link", { name: "معاينة" }).click();
+  const preview = await opened;
+  await preview.clock.setFixedTime(new Date("2027-12-25T18:00"));
+  await expect(preview.locator(".sunlit > [data-new-year]")).toBeAttached();
+  await preview.close();
+  await publish(page);
+  expect(saved()).toBe("2027-12-25");
+  await expect(card.getByRole("status")).toContainText("شغالة. فاضل 14 يوم، وهتقف لوحدها");
+
+  await page.clock.setFixedTime(new Date("2028-01-05T10:00"));
+  await page.reload();
+  await tab(page, "إعدادات الموقع");
+  await expect(button).toBeChecked();
+  await expect(card.getByRole("status")).toContainText("فاضل 3 أيام");
+
+  await page.clock.setFixedTime(new Date("2028-01-08T00:01"));
+  await page.reload();
+  await tab(page, "إعدادات الموقع");
+  await expect(button).not.toBeChecked();
+  await expect(card.getByRole("status")).toContainText("الأسبوعين خلصوا");
+
+  // On again starts two new weeks, and off empties the date.
+  await button.click();
+  await publish(page);
+  expect(saved()).toBe("2028-01-08");
+  await button.click();
+  await expect(card.getByRole("status")).toContainText("لسه ظاهرة للزوار");
+  await publish(page);
+  expect(saved()).toBe("");
+});

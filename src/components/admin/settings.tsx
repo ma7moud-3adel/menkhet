@@ -4,6 +4,7 @@ import { newId } from "@/lib/admin/content";
 import { squarePhotos } from "@/lib/admin/photos";
 import type { Site } from "@/lib/types";
 import { TextArea, TextField } from "../fields";
+import { NewYear } from "./new-year";
 import { Choice, PhotoInput, Switch, Thumb, card, heaviest } from "./parts";
 import { useStore } from "./store";
 
@@ -40,6 +41,8 @@ export function Settings() {
         <TextField id="webhook" label="لينك استلام الطلبات، Webhook (اختياري)" type="url" dir="ltr" value={site.webhookUrl} maxLength={300} hint="بيستلم نسخة من كل طلب. اللينك بيبقى ظاهر في كود الموقع، فما تحطش فيه باسورد." onChange={(value) => change((s) => void (s.webhookUrl = value.trim()))} />
         <Switch label="الأسعار نهائية، اعرضها في جوجل" checked={!site.demoPrices} onChange={(isFinal) => change((s) => void (s.demoPrices = !isFinal))} />
       </section>
+
+      <NewYear />
 
       <section className={`${card} space-y-4`} aria-labelledby="home">
         <h2 id="home" className="text-2xl">الصفحة الرئيسية</h2>

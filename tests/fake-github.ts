@@ -33,6 +33,7 @@ export class FakeGitHub {
       const piece = catalog.products.find((p) => p.slug === "polaroid-hoop");
       if (piece) Object.assign(piece, { visible: false, images: [] });
     });
+    github.pushFromElsewhere("site", (site: { newYearStart?: string }) => void (site.newYearStart = ""));
     await page.context().route(`${API}/**`, (route) => github.answer(route));
     return github;
   }

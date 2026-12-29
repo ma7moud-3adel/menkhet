@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { isNewYearThemeActive } from "../src/config/seasonal";
-import { catalog, ideas } from "./content";
+import { NEW_YEAR_THEME_ENABLED, isNewYearThemeActive, isNewYearThemeOn, newYearDaysLeft } from "../src/config/seasonal";
+import { catalog, ideas, site } from "./content";
 
 const PAGES = ["", "gallery/", "custom/", "reviews/", "about/", "product/letter-h-hoop/", "product/wedding-handkerchief/"];
 const SHOWN = catalog.products.filter((p) => p.visible);
@@ -287,10 +287,25 @@ test("the hero shows real craft tools as light WebP cutouts, and no flat drawn f
 
 test("the New Year look follows its switch and stays inside the hero", async ({ page }) => {
   await page.goto("");
-  const isOn = isNewYearThemeActive();
+  const isOn = isNewYearThemeActive(site.newYearStart);
   await expect(page.locator("[data-new-year]")).toHaveCount(isOn ? 1 : 0);
   await expect(page.locator(".sunlit > [data-new-year]")).toHaveCount(isOn ? 1 : 0);
   await page.locator(".sunlit").getByRole("link", { name: "شوف المعرض" }).click();
   await expect(page).toHaveURL(/\/gallery\/$/);
   await expect(page.locator("[data-new-year]")).toHaveCount(0);
+});
+
+test("the New Year look lasts fourteen days", () => {
+  test.skip(NEW_YEAR_THEME_ENABLED, "the code's own switch wins over the saved date");
+  const daysAgo = (days: number) => {
+    const date = new Date();
+    date.setDate(date.getDate() - days);
+    return date.toLocaleDateString("en-CA");
+  };
+  expect([0, 1, 13, 14, 40].map((days) => isNewYearThemeActive(daysAgo(days)))).toEqual([true, true, true, false, false]);
+  expect([0, 13, 14].map((days) => newYearDaysLeft(daysAgo(days)))).toEqual([14, 1, 0]);
+  // Pages built well after the end do not carry it any more.
+  expect(["", daysAgo(0), daysAgo(14), daysAgo(40)].map((start) => isNewYearThemeOn(start))).toEqual([false, true, true, false]);
+  expect(isNewYearThemeActive("")).toBe(false);
+  expect(isNewYearThemeActive(daysAgo(-1))).toBe(false);
 });
