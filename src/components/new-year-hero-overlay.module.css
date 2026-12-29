@@ -40,15 +40,15 @@
   position: absolute;
   left: 22%;
   bottom: calc(var(--hem) * 0.12);
-  width: 7.1rem;
+  width: 8.6rem;
   translate: -50% 0;
   animation: rise 1.8s 0.5s cubic-bezier(0.22, 0.8, 0.3, 1) backwards;
 }
 @keyframes rise { from { transform: translateY(120%); } }
 
 @media (max-width: 39.99rem) { .flake:nth-of-type(n + 19) { display: none; } }
-@media (min-width: 40rem) { .snowman { left: 17%; width: 22vw; } }
-@media (min-width: 64rem) { .snowman { left: calc(50% + min(7vw, 7.2rem)); bottom: calc(var(--hem) * 0.6); width: min(14.5vw, 13.5rem); } }
+@media (min-width: 40rem) { .snowman { left: 17%; width: 26.6vw; } }
+@media (min-width: 64rem) { .snowman { left: calc(50% + min(7vw, 7.2rem)); bottom: calc(var(--hem) * 0.53); width: min(17.5vw, 16.3rem); } }
 
 /* The site turns animations off for these visitors, so the snow rests where it is. */
 @media (prefers-reduced-motion: reduce) { .flake { top: var(--y); } }

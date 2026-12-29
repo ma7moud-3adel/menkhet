@@ -15,6 +15,7 @@ const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".webp": "image/webp",
   ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".ico": "image/x-icon",
+  ".mp4": "video/mp4", ".webm": "video/webm",
 };
 
 async function find(path) {
@@ -37,6 +38,16 @@ createServer(async (request, response) => {
   const found = path.startsWith(`${base}/`) ? await find(path.slice(base.length)) : null;
   const file = found ?? join(root, "404.html");
   const type = TYPES[extname(file)] ?? "application/octet-stream";
+  // Safari only plays a video it can ask for in parts.
+  const range = found && /^bytes=(\d+)-(\d*)$/.exec(request.headers.range ?? "");
+  if (range) {
+    const { size } = await stat(file);
+    const start = Number(range[1]);
+    const end = Math.min(range[2] ? Number(range[2]) : size - 1, size - 1);
+    if (start > end) return response.writeHead(416, { "Content-Range": `bytes */${size}` }).end();
+    response.writeHead(206, { "Content-Type": type, "Accept-Ranges": "bytes", "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": end - start + 1 });
+    return createReadStream(file, { start, end }).pipe(response);
+  }
   const zip = /text|json|xml|javascript/.test(type) && /gzip/.test(request.headers["accept-encoding"] ?? "");
   response.writeHead(found ? 200 : 404, { "Content-Type": type, "Cache-Control": "max-age=600", ...(zip && { "Content-Encoding": "gzip" }) });
   const stream = createReadStream(file);
