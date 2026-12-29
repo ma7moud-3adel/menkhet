@@ -3,9 +3,11 @@ import { Carousel } from "@/components/carousel";
 import { Hem } from "@/components/hem";
 import { HeroScene } from "@/components/hero-scene";
 import { TikTokIcon } from "@/components/icons";
+import { NewYearHeroOverlay } from "@/components/new-year-hero-overlay";
 import { Photo } from "@/components/photo";
 import { ProductCard } from "@/components/product-card";
 import { ReviewCarousel, ReviewInvite, reviewsIntro } from "@/components/reviews";
+import { NEW_YEAR_THEME_ENABLED } from "@/config/seasonal";
 import { categories, findProduct, products, reviews, site } from "@/lib/data";
 import { priceLabel } from "@/lib/format";
 
@@ -24,6 +26,7 @@ export function HomeView() {
   return (
     <>
       <section className="sunlit overflow-hidden">
+        {NEW_YEAR_THEME_ENABLED && <NewYearHeroOverlay />}
         <div className="shell grid items-center gap-y-4 pt-5 lg:min-h-[min(44rem,calc(100dvh-10rem))] lg:grid-cols-[1fr_1.05fr] lg:gap-x-8 lg:pt-8">
           <div className="lg:order-2">
             <HeroScene image={home.heroImage} alt={home.heroAlt} product={findProduct(home.heroProduct)} />

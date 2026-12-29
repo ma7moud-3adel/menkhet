@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { isNewYearThemeActive } from "../src/config/seasonal";
 import { catalog, ideas } from "./content";
 
 const PAGES = ["", "gallery/", "custom/", "reviews/", "about/", "product/letter-h-hoop/", "product/wedding-handkerchief/"];
@@ -253,4 +254,14 @@ test("the hero shows real craft tools as light WebP cutouts, and no flat drawn f
   // Decoration must not get in the way of the piece behind it.
   await page.locator("main a[href*='/product/lotus-hoop']").first().click({ position: { x: 8, y: 120 } });
   await expect(page).toHaveURL(/product\/lotus-hoop/);
+});
+
+test("the New Year look follows its switch and stays inside the hero", async ({ page }) => {
+  await page.goto("");
+  const isOn = isNewYearThemeActive();
+  await expect(page.locator("[data-new-year]")).toHaveCount(isOn ? 1 : 0);
+  await expect(page.locator(".sunlit > [data-new-year]")).toHaveCount(isOn ? 1 : 0);
+  await page.locator(".sunlit").getByRole("link", { name: "شوف المعرض" }).click();
+  await expect(page).toHaveURL(/\/gallery\/$/);
+  await expect(page.locator("[data-new-year]")).toHaveCount(0);
 });
